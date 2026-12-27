@@ -1,0 +1,22 @@
+# Kadar Fragrances — Hostinger / LiteSpeed Configuration
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4 .m4v
+  AddType image/jpeg .jpg .jpeg
+  AddType image/png .png
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Enable byte-range requests so Safari & mobile browsers stream MP4 smoothly
+  <FilesMatch "\.(mp4|m4v)$">
+    Header set Accept-Ranges bytes
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # Always validate HTML/CSS/JS so updates appear immediately on Hostinger
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+</IfModule>

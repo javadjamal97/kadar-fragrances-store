@@ -1,0 +1,492 @@
+/* ==========================================================================
+   KADAR FRAGRANCES — Ultra-Modern Sculptural & Curvy Luxury Storefront Styles
+   Palette:
+     - Warm Alabaster:    #FAF9F6
+     - Deep Obsidian:     #141414
+     - Soft Sand:         #F2EFE9
+     - Champagne Gold:    #B89B72
+   ========================================================================== */
+
+:root {
+  --bg-alabaster: #FAF9F6;
+  --text-obsidian: #141414;
+  --surface-sand: #F2EFE9;
+  --accent-gold: #B89B72;
+  --accent-gold-dark: #9A7F58;
+  --border-hairline: rgba(20, 20, 20, 0.08);
+  --text-muted: #5C5852;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 12px 40px -12px rgba(20, 20, 20, 0.08);
+  --shadow-float: 0 20px 50px -15px rgba(20, 20, 20, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-alabaster);
+  color: var(--text-obsidian);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--text-obsidian);
+  overflow-x: hidden;
+}
+
+/* Editorial Typography */
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Floating Pill Glassmorphic Header */
+.header-pill {
+  background-color: rgba(250, 249, 246, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(20, 20, 20, 0.07);
+  box-shadow: 0 8px 30px -10px rgba(20, 20, 20, 0.06);
+  transition: background-color 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+}
+
+.header-pill.scrolled {
+  background-color: rgba(250, 249, 246, 0.94);
+  box-shadow: 0 14px 36px -12px rgba(20, 20, 20, 0.12);
+}
+
+/* Frosted Glass Surface */
+.glass-surface {
+  background-color: rgba(250, 249, 246, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+/* Hide Scrollbars for Horizontal Pill Rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Curvy Product Card Micro-Interactions */
+.product-card {
+  border-radius: 2rem;
+  transition: transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury), background-color 0.45s var(--ease-luxury);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card .product-img {
+  transition: transform 0.85s var(--ease-luxury);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+
+/* Category & Family Pills */
+.pill-btn {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-alabaster);
+  color: var(--text-muted);
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.pill-btn:hover {
+  border-color: var(--text-obsidian);
+  color: var(--text-obsidian);
+  transform: translateY(-1px);
+}
+
+.pill-btn.active {
+  background-color: var(--text-obsidian);
+  border-color: var(--text-obsidian);
+  color: var(--bg-alabaster);
+  box-shadow: 0 8px 20px -6px rgba(20, 20, 20, 0.32);
+}
+
+.family-pill {
+  border: 1px solid transparent;
+  background-color: rgba(250, 249, 246, 0.8);
+  color: var(--text-muted);
+  transition: all 0.28s var(--ease-luxury);
+}
+
+.family-pill:hover {
+  border-color: rgba(184, 155, 114, 0.55);
+  color: var(--text-obsidian);
+}
+
+.family-pill.active {
+  background-color: rgba(184, 155, 114, 0.2);
+  border-color: var(--accent-gold);
+  color: var(--text-obsidian);
+}
+
+/* Sculptural Luxury Pill Buttons */
+.btn-obsidian {
+  background-color: var(--text-obsidian);
+  color: var(--bg-alabaster);
+  box-shadow: 0 10px 26px -10px rgba(20, 20, 20, 0.45);
+  transition: background-color 0.3s var(--ease-luxury), transform 0.25s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+}
+
+.btn-obsidian:hover:not(:disabled) {
+  background-color: #272523;
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 30px -10px rgba(20, 20, 20, 0.52);
+}
+
+.btn-obsidian:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.btn-obsidian:disabled {
+  background-color: #D2CEC7;
+  color: #7D776F;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-outline-luxury {
+  border: 1px solid rgba(20, 20, 20, 0.22);
+  color: var(--text-obsidian);
+  background-color: rgba(250, 249, 246, 0.65);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.btn-outline-luxury:hover {
+  background-color: var(--text-obsidian);
+  border-color: var(--text-obsidian);
+  color: var(--bg-alabaster);
+  transform: translateY(-1.5px);
+}
+
+.btn-whatsapp {
+  background-color: #141414;
+  color: #FAF9F6;
+  border: 1px solid #141414;
+  box-shadow: 0 10px 26px -10px rgba(20, 20, 20, 0.45);
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.btn-whatsapp:hover {
+  background-color: #1E5941;
+  border-color: #1E5941;
+  color: #FAF9F6;
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 30px -10px rgba(30, 89, 65, 0.45);
+}
+
+/* Slide-Over Drawers & Modals */
+.drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s var(--ease-luxury);
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel-right {
+  transform: translateX(108%);
+  transition: transform 0.46s var(--ease-luxury);
+}
+
+.drawer-backdrop.open .drawer-panel-right {
+  transform: translateX(0);
+}
+
+.drawer-panel-left {
+  transform: translateX(-108%);
+  transition: transform 0.46s var(--ease-luxury);
+}
+
+.drawer-backdrop.open .drawer-panel-left {
+  transform: translateX(0);
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 0.38s var(--ease-luxury), transform 0.44s var(--ease-luxury);
+}
+
+.drawer-backdrop.open .modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Curvy Variant Selector Card */
+.variant-btn {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-alabaster);
+  transition: all 0.28s var(--ease-luxury);
+}
+
+.variant-btn:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+.variant-btn.selected {
+  border-color: var(--text-obsidian);
+  background-color: var(--surface-sand);
+  box-shadow: inset 0 0 0 1px var(--text-obsidian), 0 8px 20px -12px rgba(20, 20, 20, 0.2);
+}
+
+/* Scent Pyramid Tiers */
+.pyramid-tier {
+  position: relative;
+  border-left: 1.5px solid rgba(184, 155, 114, 0.45);
+  padding-left: 1rem;
+}
+
+.pyramid-tier::before {
+  content: '';
+  position: absolute;
+  left: -4.5px;
+  top: 0.35rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(184, 155, 114, 0.18);
+}
+
+/* Note Chip inside Modal */
+.note-chip {
+  background-color: rgba(250, 249, 246, 0.88);
+  border: 1px solid rgba(20, 20, 20, 0.07);
+}
+
+/* Toast Notification */
+#toast-container {
+  transition: transform 0.38s var(--ease-luxury), opacity 0.38s var(--ease-luxury);
+}
+
+#toast-container.toast-hidden {
+  opacity: 0;
+  transform: translate(-50%, 18px) scale(0.96);
+  pointer-events: none;
+}
+
+#toast-container.toast-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+}
+
+/* Hero Soft Editorial Vignette */
+.hero-vignette {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 249, 246, 0.94) 0%,
+    rgba(250, 249, 246, 0.80) 38%,
+    rgba(250, 249, 246, 0.12) 68%,
+    rgba(250, 249, 246, 0.0) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 249, 246, 0.06) 0%,
+      rgba(250, 249, 246, 0.58) 54%,
+      rgba(250, 249, 246, 0.96) 100%
+    );
+  }
+}
+
+/* Hairline Dividers */
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.hairline {
+  border: 1px solid var(--border-hairline);
+}
+
+/* Custom Rounded Input Focus */
+.luxury-input {
+  background-color: var(--bg-alabaster);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.luxury-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(184, 155, 114, 0.14);
+}
+
+/* Floating WhatsApp Button */
+.floating-wa-btn {
+  box-shadow: var(--shadow-float);
+  transition: bottom 0.35s var(--ease-luxury), transform 0.28s var(--ease-luxury), background-color 0.28s var(--ease-luxury);
+}
+
+/* Craft Bento Pillar Card */
+.pillar-card {
+  background-color: rgba(250, 249, 246, 0.88);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+}
+
+.pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   COMMERCIAL AD REEL MOTION GRAPHICS (HERO CAMPAIGN SHOWCASE)
+   ========================================================================== */
+
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #B89B72 0%, #DFC8A2 60%, #9A7F58 100%);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Ad Slide Transitions */
+.ad-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.85s var(--ease-luxury);
+  z-index: 1;
+}
+
+.ad-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Slow Commercial Camera Push on Active Ad Visual */
+@keyframes adCameraPush {
+  0% { transform: scale(1.06) translate3d(1%, 0, 0); }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); }
+}
+
+.ad-slide.active .ad-visual {
+  animation: adCameraPush 5.6s var(--ease-luxury) forwards;
+  will-change: transform;
+}
+
+/* Kinetic Commercial Typography Reveal */
+@keyframes adTextReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ad-slide.active .ad-k1 { animation: adTextReveal 0.65s var(--ease-luxury) 0.1s both; }
+.ad-slide.active .ad-k2 { animation: adTextReveal 0.75s var(--ease-luxury) 0.22s both; }
+.ad-slide.active .ad-k3 { animation: adTextReveal 0.75s var(--ease-luxury) 0.34s both; }
+.ad-slide.active .ad-k4 { animation: adTextReveal 0.75s var(--ease-luxury) 0.46s both; }
+
+/* Ad Story Progress Bar Fill */
+@keyframes adProgressFill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.ad-progress-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.ad-progress-seg.completed .ad-progress-fill {
+  transform: scaleX(1);
+}
+
+.ad-progress-seg.active .ad-progress-fill {
+  animation: adProgressFill 5.5s linear forwards;
+}
+
+.ad-reel-paused .ad-progress-seg.active .ad-progress-fill {
+  animation-play-state: paused;
+}
+
+/* Infinite Luxury Olfactory Marquee */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-slide.active .ad-visual,
+  .ad-slide.active .ad-k1,
+  .ad-slide.active .ad-k2,
+  .ad-slide.active .ad-k3,
+  .ad-slide.active .ad-k4,
+  .marquee-track {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Force purely inline playback & suppress native iOS/Safari video controls */
+#campaign-video {
+  pointer-events: none !important;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+#campaign-video::-webkit-media-controls,
+#campaign-video::-webkit-media-controls-enclosure,
+#campaign-video::-webkit-media-controls-panel,
+#campaign-video::-webkit-media-controls-play-button,
+#campaign-video::-webkit-media-controls-start-playback-button,
+#campaign-video::-webkit-media-controls-overlay-play-button,
+#campaign-video::-webkit-media-controls-fullscreen-button,
+#campaign-video::-webkit-media-controls-volume-slider,
+#campaign-video::-webkit-media-controls-mute-button,
+#campaign-video::-webkit-media-controls-timeline,
+#campaign-video::-webkit-media-controls-current-time-display,
+#campaign-video::-webkit-media-controls-time-remaining-display {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

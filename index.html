@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KADAR FRAGRANCES — Scent · Style · You</title>
+  <meta name="description" content="Kadar Fragrances — Feel the Essence of Elegance. Long-lasting 8+ hour perfumes in Kannur, Kerala with direct WhatsApp ordering." />
+
+  <!-- Editorial Typography: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Custom Luxury Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=20261227" />
+</head>
+<body class="bg-[#FAF9F6] text-[#141414] selection:bg-[#B89B72]/25 selection:text-[#141414]">
+  <!-- Champagne Scroll Progress Bar -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-[#141414] text-[#FAF9F6] text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] leading-relaxed uppercase text-center py-2.5 px-4">
+    <p id="announcement-text">Feel the Essence of Elegance · Long-Lasting 8+ Hour Fragrances · Direct WhatsApp Ordering</p>
+  </div>
+
+  <!-- Floating Pill Glassmorphic Sticky Header -->
+  <div class="sticky top-3 z-40 px-3 sm:px-6 lg:px-10">
+    <header id="site-header" class="header-pill max-w-7xl mx-auto rounded-full px-3 sm:px-6 h-14 sm:h-16 grid grid-cols-[auto_1fr_auto] md:grid-cols-3 items-center gap-2">
+      <!-- Left: Mobile Menu & Desktop Nav -->
+      <div class="flex items-center justify-start gap-2 sm:gap-4">
+        <button
+          type="button"
+          id="open-mobile-menu-btn"
+          aria-label="Open menu"
+          class="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#141414] hover:bg-[#F2EFE9] transition-colors cursor-pointer"
+        >
+          <i data-lucide="menu" class="w-[18px] h-[18px]"></i>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-[#5C5852]">
+          <a href="#collection" class="px-3.5 py-1.5 rounded-full hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors">Collection</a>
+          <a href="#craft" class="px-3.5 py-1.5 rounded-full hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors">Our Promise</a>
+          <a href="#concierge" class="px-3.5 py-1.5 rounded-full hover:bg-[#F2EFE9] hover:text-[#141414] transition-colors">Concierge</a>
+        </nav>
+      </div>
+
+      <!-- Center: Brand Emblem Logo + Wordmark -->
+      <a href="#top" class="inline-flex items-center justify-center gap-2 sm:gap-2.5 justify-self-center min-w-0">
+        <img src="assets/images/kadar-logo.png" alt="Kadar Fragrances Crest" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full shrink-0 shadow-sm" />
+        <span id="header-brand" class="font-serif-luxury text-[14px] sm:text-xl lg:text-2xl tracking-[0.14em] sm:tracking-[0.22em] text-[#141414] whitespace-nowrap leading-none">
+          KADAR FRAGRANCES
+        </span>
+      </a>
+
+      <!-- Right: Search, Wishlist & Shopping Bag -->
+      <div class="flex items-center justify-end gap-1 sm:gap-2">
+        <a
+          href="https://www.instagram.com/kadar.fragrance/?utm_source=qr&r=nametag"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Kadar Fragrances on Instagram"
+          class="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center text-[#141414] hover:bg-[#F2EFE9] hover:text-[#B89B72] transition-colors"
+        >
+          <i data-lucide="instagram" class="w-[17px] h-[17px]"></i>
+        </a>
+
+        <a
+          href="#collection"
+          aria-label="Search collection"
+          class="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center text-[#141414] hover:bg-[#F2EFE9] transition-colors"
+        >
+          <i data-lucide="search" class="w-[17px] h-[17px]"></i>
+        </a>
+
+        <button
+          type="button"
+          id="open-wishlist-btn"
+          aria-label="Open saved wishlist"
+          class="relative w-9 h-9 rounded-full flex items-center justify-center text-[#141414] hover:bg-[#F2EFE9] transition-colors cursor-pointer"
+        >
+          <i data-lucide="heart" class="w-[17px] h-[17px]"></i>
+          <span
+            id="header-wishlist-badge"
+            class="hidden absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#B89B72] text-[#FAF9F6] text-[9px] font-semibold flex items-center justify-center"
+          >0</span>
+        </button>
+
+        <button
+          type="button"
+          id="open-cart-btn"
+          aria-label="Open shopping bag"
+          class="relative inline-flex items-center justify-center gap-1.5 sm:gap-2 h-9 min-w-[36px] px-2.5 sm:px-4 rounded-full bg-[#141414] text-[#FAF9F6] hover:bg-[#292725] transition-colors cursor-pointer"
+        >
+          <i data-lucide="shopping-bag" class="w-[15px] h-[15px]"></i>
+          <span class="hidden sm:inline text-[11px] uppercase tracking-[0.15em]">Bag</span>
+          <span
+            id="header-cart-badge"
+            class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#B89B72] text-[#FAF9F6] text-[9px] font-semibold flex items-center justify-center"
+          >0</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Commercial Ad-Style Motion Graphics Hero Reel -->
+  <section id="top" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 pt-4 sm:pt-6">
+    <div id="ad-reel-stage" class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] bg-[#F2EFE9] shadow-[0_24px_60px_-24px_rgba(20,20,20,0.14)] min-h-[76vh] sm:min-h-[78vh] max-h-[820px]">
+
+      <!-- Top Reel Progress Indicators (4 Commercial Scenes) -->
+      <div class="absolute top-4 sm:top-6 left-5 right-5 sm:left-10 sm:right-10 z-30 flex items-center gap-2">
+        <button type="button" data-ad-goto="0" aria-label="Campaign Scene 1" class="ad-progress-seg active flex-1 h-1 rounded-full bg-[#141414]/15 overflow-hidden cursor-pointer">
+          <span class="ad-progress-fill block w-full h-full bg-[#141414]"></span>
+        </button>
+        <button type="button" data-ad-goto="1" aria-label="Campaign Scene 2" class="ad-progress-seg flex-1 h-1 rounded-full bg-[#141414]/15 overflow-hidden cursor-pointer">
+          <span class="ad-progress-fill block w-full h-full bg-[#141414]"></span>
+        </button>
+        <button type="button" data-ad-goto="2" aria-label="Campaign Scene 3" class="ad-progress-seg flex-1 h-1 rounded-full bg-[#141414]/15 overflow-hidden cursor-pointer">
+          <span class="ad-progress-fill block w-full h-full bg-[#141414]"></span>
+        </button>
+        <button type="button" data-ad-goto="3" aria-label="Campaign Scene 4" class="ad-progress-seg flex-1 h-1 rounded-full bg-[#141414]/15 overflow-hidden cursor-pointer">
+          <span class="ad-progress-fill block w-full h-full bg-[#141414]"></span>
+        </button>
+      </div>
+
+      <!-- SCENE 1: Brand Film -->
+      <div class="ad-slide active flex items-end md:items-center" data-ad-slide="0">
+        <img
+          id="hero-image"
+          src="assets/images/hero-banner.jpg"
+          alt="Kadar Fragrances signature perfume"
+          class="ad-visual absolute inset-0 w-full h-full object-cover object-center md:object-right"
+        />
+        <div class="hero-vignette absolute inset-0"></div>
+        <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 pb-16 pt-16 sm:py-16">
+          <div class="max-w-xl">
+            <span id="hero-eyebrow" class="ad-k1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-[10px] uppercase tracking-[0.2em] text-[#9A7F58] font-medium mb-4">
+              SCENT · STYLE · YOU · 8+ HOUR LONGEVITY
+            </span>
+            <h1 id="hero-headline" class="ad-k2 font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-[#141414] leading-[1.04] tracking-[-0.015em] font-normal">
+              Feel the Essence of Elegance.
+            </h1>
+            <p id="hero-subheadline" class="ad-k3 text-sm sm:text-[15px] text-[#4A4640] leading-relaxed mt-4 max-w-md">
+              A fragrance that adds confidence to your every moment—blended with premium, skin-friendly aromatic oils for crisp 8+ hour wear.
+            </p>
+            <div class="ad-k4 mt-7 flex flex-wrap items-center gap-3">
+              <a href="#collection" id="hero-cta-primary" class="btn-obsidian inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium">
+                <span>Explore Collection</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="#craft" id="hero-cta-secondary" class="btn-outline-luxury inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium">
+                Our Promise
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2: Burberry 100ml Commercial Spotlight -->
+      <div class="ad-slide flex items-end md:items-center bg-[#F2EFE9]" data-ad-slide="1">
+        <div class="absolute inset-0 grid grid-cols-1 md:grid-cols-12">
+          <div class="hidden md:block md:col-span-6 bg-[#FAF9F6]"></div>
+          <div class="col-span-1 md:col-span-6 relative overflow-hidden">
+            <img src="assets/images/burberry.jpg" alt="Kadar Fragrances Burberry 100ml" class="ad-visual w-full h-full object-cover object-center" />
+          </div>
+        </div>
+        <div class="hero-vignette absolute inset-0"></div>
+        <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 pb-16 pt-16 sm:py-16">
+          <div class="max-w-lg">
+            <span class="ad-k1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-[10px] uppercase tracking-[0.2em] text-[#9A7F58] font-medium mb-4">
+              NEW CAMPAIGN · 100ML SIGNATURE · ₹999
+            </span>
+            <h2 class="ad-k2 font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-[#141414] leading-[1.04] font-normal">
+              Burberry.<br />Bold. Woody. Lasting.
+            </h2>
+            <p class="ad-k3 text-sm sm:text-[15px] text-[#4A4640] leading-relaxed mt-4 max-w-md">
+              Crisp pine needle and smoky benzoin anchored by Atlas, Himalayan, and Virginia cedarwood—engineered for 8+ hours of presence.
+            </p>
+            <div class="ad-k4 mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" data-open-modal="burberry" class="btn-obsidian inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer">
+                <span>Shop Burberry · ₹999</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="#collection" class="btn-outline-luxury inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium">
+                View All 5
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 3: Chelsea 50ml Commercial Spotlight -->
+      <div class="ad-slide flex items-end md:items-center bg-[#F2EFE9]" data-ad-slide="2">
+        <div class="absolute inset-0 grid grid-cols-1 md:grid-cols-12">
+          <div class="hidden md:block md:col-span-6 bg-[#FAF9F6]"></div>
+          <div class="col-span-1 md:col-span-6 relative overflow-hidden">
+            <img src="assets/images/chelsea.jpg" alt="Kadar Fragrances Chelsea 50ml" class="ad-visual w-full h-full object-cover object-center" />
+          </div>
+        </div>
+        <div class="hero-vignette absolute inset-0"></div>
+        <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 pb-16 pt-16 sm:py-16">
+          <div class="max-w-lg">
+            <span class="ad-k1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-[10px] uppercase tracking-[0.2em] text-[#9A7F58] font-medium mb-4">
+              BESTSELLER · 50ML EAU DE PARFUM · ₹777
+            </span>
+            <h2 class="ad-k2 font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-[#141414] leading-[1.04] font-normal">
+              Chelsea.<br />Fresh. Magnetic. Iconic.
+            </h2>
+            <p class="ad-k3 text-sm sm:text-[15px] text-[#4A4640] leading-relaxed mt-4 max-w-md">
+              Sparkling bergamot, cardamom, and crisp sea notes over warm amber, cedar, and white musk—effortless from morning to night.
+            </p>
+            <div class="ad-k4 mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" data-open-modal="chelsea" class="btn-obsidian inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer">
+                <span>Shop Chelsea · ₹777</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="#collection" class="btn-outline-luxury inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium">
+                View All 5
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4: Choco Musk & Mariyam Spotlight -->
+      <div class="ad-slide flex items-end md:items-center bg-[#F2EFE9]" data-ad-slide="3">
+        <div class="absolute inset-0 grid grid-cols-1 md:grid-cols-12">
+          <div class="hidden md:block md:col-span-6 bg-[#FAF9F6]"></div>
+          <div class="col-span-1 md:col-span-6 grid grid-cols-2 overflow-hidden">
+            <div class="relative overflow-hidden">
+              <img src="assets/images/choco-musk.jpg" alt="Kadar Fragrances Choco Musk" class="ad-visual w-full h-full object-cover object-center" />
+            </div>
+            <div class="relative overflow-hidden">
+              <img src="assets/images/mariyam.jpg" alt="Kadar Fragrances Mariyam" class="ad-visual w-full h-full object-cover object-center" />
+            </div>
+          </div>
+        </div>
+        <div class="hero-vignette absolute inset-0"></div>
+        <div class="relative z-10 w-full px-6 sm:px-10 lg:px-16 pb-16 pt-16 sm:py-16">
+          <div class="max-w-lg">
+            <span class="ad-k1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-[10px] uppercase tracking-[0.2em] text-[#9A7F58] font-medium mb-4">
+              SIGNATURE DUO · 50ML EACH · ₹666
+            </span>
+            <h2 class="ad-k2 font-serif-luxury text-4xl sm:text-5xl lg:text-6xl text-[#141414] leading-[1.04] font-normal">
+              Choco Musk &amp; Mariyam.
+            </h2>
+            <p class="ad-k3 text-sm sm:text-[15px] text-[#4A4640] leading-relaxed mt-4 max-w-md">
+              Indulgent warm vanilla &amp; chocolate meets luminous saffron &amp; magnolia—crafted for 8+ hours of unforgettable sillage.
+            </p>
+            <div class="ad-k4 mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" data-open-modal="choco-musk" class="btn-obsidian inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer">
+                <span>Choco Musk · ₹666</span>
+              </button>
+              <button type="button" data-open-modal="mariyam" class="btn-outline-luxury inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer">
+                <span>Mariyam · ₹666</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Reel Controls (Prev / Pause / Next) -->
+      <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-30 flex items-center gap-1.5 glass-surface rounded-full p-1.5 shadow-sm">
+        <button type="button" id="ad-prev-btn" aria-label="Previous campaign slide" class="w-8 h-8 rounded-full flex items-center justify-center text-[#141414] hover:bg-[#141414] hover:text-[#FAF9F6] transition-colors cursor-pointer">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="ad-pause-btn" aria-label="Pause or play campaign reel" class="w-8 h-8 rounded-full flex items-center justify-center text-[#141414] hover:bg-[#141414] hover:text-[#FAF9F6] transition-colors cursor-pointer">
+          <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+        </button>
+        <button type="button" id="ad-next-btn" aria-label="Next campaign slide" class="w-8 h-8 rounded-full flex items-center justify-center text-[#141414] hover:bg-[#141414] hover:text-[#FAF9F6] transition-colors cursor-pointer">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smooth Infinite Luxury Olfactory Marquee -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 pt-5">
+    <div class="marquee-wrap overflow-hidden rounded-full bg-[#F2EFE9]/85 hairline py-3">
+      <div class="marquee-track items-center gap-8 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#5C5852]">
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>8+ Hour Longevity</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Burberry · Pine Needle &amp; Triple Cedarwood</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Chelsea · Bergamot &amp; Sea Notes</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Jaguar Blue · Citrus &amp; Juniper</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Choco Musk · Warm Vanilla &amp; Chocolate</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Mariyam · Saffron &amp; Magnolia</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Skin-Friendly Fine Oils</span>
+        <span class="inline-flex items-center gap-3 pr-8"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Kolachery, Kannur · Kerala</span>
+        <!-- Duplicate track for seamless loop -->
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>8+ Hour Longevity</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Burberry · Pine Needle &amp; Triple Cedarwood</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Chelsea · Bergamot &amp; Sea Notes</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Jaguar Blue · Citrus &amp; Juniper</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Choco Musk · Warm Vanilla &amp; Chocolate</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Mariyam · Saffron &amp; Magnolia</span>
+        <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Skin-Friendly Fine Oils</span>
+        <span class="inline-flex items-center gap-3 pr-8"><span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Kolachery, Kannur · Kerala</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Campaign Film Showcase -->
+  <section id="campaign-film" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 pt-10 sm:pt-14">
+    <div class="rounded-[2rem] sm:rounded-[2.75rem] bg-[#141414] text-[#FAF9F6] p-4 sm:p-6 lg:p-8 shadow-[0_24px_60px_-24px_rgba(20,20,20,0.28)]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1 pb-4 sm:pb-5">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[10px] uppercase tracking-[0.22em] text-[#D8C09B] font-medium mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B89B72]"></span>Official Campaign Film
+          </span>
+          <h2 class="font-serif-luxury text-2xl sm:text-4xl text-[#FAF9F6] font-normal leading-tight tracking-[-0.01em]">
+            Introducing Kadar Fragrances
+          </h2>
+        </div>
+        <a href="#collection" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#B89B72] text-[10px] uppercase tracking-[0.18em] text-[#FAF9F6] hover:text-[#141414] font-medium transition-colors">
+          <span>Shop the Film</span>
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <div class="relative aspect-video w-full overflow-hidden rounded-[1.25rem] sm:rounded-[1.75rem] bg-black ring-1 ring-white/10 select-none">
+        <video
+          id="campaign-video"
+          poster="assets/video/kadar-campaign-poster.jpg?v=20261227"
+          playsinline
+          webkit-playsinline="true"
+          x-webkit-airplay="deny"
+          disablepictureinpicture
+          disableremoteplayback
+          controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
+          preload="auto"
+          class="w-full h-full object-cover pointer-events-none select-none"
+        >
+          <source src="assets/video/kadar-campaign.mp4?v=20261227" type="video/mp4" />
+        </video>
+
+        <!-- Manual Play Overlay (shown until user clicks Play) -->
+        <button
+          type="button"
+          id="campaign-center-play"
+          aria-label="Play campaign film"
+          class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/35 hover:bg-black/25 transition-colors cursor-pointer"
+        >
+          <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FAF9F6]/95 hover:bg-[#FAF9F6] text-[#141414] shadow-[0_16px_40px_rgba(0,0,0,0.45)] flex items-center justify-center transition-transform duration-200 hover:scale-105">
+            <i data-lucide="play" class="w-6 h-6 sm:w-7 sm:h-7 ml-0.5 fill-current"></i>
+          </span>
+          <span class="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[#FAF9F6] text-[10px] uppercase tracking-[0.2em] font-medium border border-white/15">
+            Watch Campaign Film
+          </span>
+        </button>
+
+        <!-- Transparent tap shield while playing (tap toggles pause/play inline) -->
+        <button
+          type="button"
+          id="campaign-tap-overlay"
+          aria-label="Pause or play campaign video"
+          class="hidden absolute inset-0 z-10 w-full h-full bg-transparent border-0 cursor-pointer"
+        ></button>
+
+        <!-- Inline controls (hidden until playback starts) -->
+        <div id="campaign-controls" class="hidden absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 flex items-center gap-2">
+          <button
+            type="button"
+            id="campaign-mute-btn"
+            aria-label="Mute campaign video"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-[#FAF9F6] text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-medium border border-white/15 transition-colors cursor-pointer"
+          >
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#D8C09B]"></i>
+            <span id="campaign-mute-label">Mute</span>
+          </button>
+          <button
+            type="button"
+            id="campaign-play-btn"
+            aria-label="Pause campaign video"
+            class="w-9 h-9 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md text-[#FAF9F6] flex items-center justify-center border border-white/15 transition-colors cursor-pointer"
+          >
+            <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Self-contained manual inline video controller (works even if app.js is cached) -->
+  <script>
+    (function () {
+      var video = document.getElementById("campaign-video");
+      if (!video || video.dataset.kadarBound === "1") return;
+      video.dataset.kadarBound = "1";
+
+      var centerPlay = document.getElementById("campaign-center-play");
+      var tapOverlay = document.getElementById("campaign-tap-overlay");
+      var controls = document.getElementById("campaign-controls");
+      var muteBtn = document.getElementById("campaign-mute-btn");
+      var playBtn = document.getElementById("campaign-play-btn");
+
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "true");
+      video.controls = false;
+      video.removeAttribute("controls");
+
+      var iconVolOn = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D8C09B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      var iconVolOff = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D8C09B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+      var iconPause = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>';
+      var iconPlay = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+
+      function syncMuteUI() {
+        if (!muteBtn) return;
+        if (video.muted) {
+          muteBtn.innerHTML = iconVolOff + '<span>Unmute</span>';
+          muteBtn.setAttribute("aria-label", "Unmute campaign video");
+        } else {
+          muteBtn.innerHTML = iconVolOn + '<span>Mute</span>';
+          muteBtn.setAttribute("aria-label", "Mute campaign video");
+        }
+      }
+
+      function syncPlayUI() {
+        if (!playBtn) return;
+        playBtn.innerHTML = video.paused ? iconPlay : iconPause;
+        playBtn.setAttribute("aria-label", video.paused ? "Play campaign video" : "Pause campaign video");
+      }
+
+      function showPlaying() {
+        if (centerPlay) centerPlay.classList.add("hidden");
+        if (tapOverlay) tapOverlay.classList.remove("hidden");
+        if (controls) controls.classList.remove("hidden");
+        syncMuteUI();
+        syncPlayUI();
+      }
+
+      function showPoster() {
+        if (centerPlay) centerPlay.classList.remove("hidden");
+        if (tapOverlay) tapOverlay.classList.add("hidden");
+        if (controls) controls.classList.add("hidden");
+        syncPlayUI();
+      }
+
+      function startPlayback() {
+        video.muted = false;
+        video.controls = false;
+        try {
+          var p = video.play();
+          if (p && typeof p.then === "function") {
+            p.then(showPlaying).catch(function () {
+              video.muted = true;
+              var p2 = video.play();
+              if (p2 && typeof p2.then === "function") {
+                p2.then(showPlaying).catch(function (err) {
+                  console.warn("Video playback failed:", err);
+                });
+              } else {
+                showPlaying();
+              }
+            });
+          } else {
+            showPlaying();
+          }
+        } catch (err) {
+          console.warn("Video play error:", err);
+        }
+      }
+
+      if (centerPlay) {
+        centerPlay.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          startPlayback();
+        });
+      }
+
+      function togglePause(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (video.paused) {
+          startPlayback();
+        } else {
+          video.pause();
+          showPoster();
+        }
+      }
+
+      if (playBtn) playBtn.addEventListener("click", togglePause);
+      if (tapOverlay) tapOverlay.addEventListener("click", togglePause);
+
+      if (muteBtn) {
+        muteBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          video.muted = !video.muted;
+          syncMuteUI();
+        });
+      }
+
+      video.addEventListener("ended", function () {
+        video.currentTime = 0;
+        showPoster();
+      });
+      video.addEventListener("play", syncPlayUI);
+      video.addEventListener("pause", syncPlayUI);
+      video.addEventListener("volumechange", syncMuteUI);
+    })();
+  </script>
+
+  <!-- Main Storefront Catalog -->
+  <main id="collection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-20 pb-20">
+    <!-- Section Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-7">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.22em] text-[#B89B72] mb-2">THE COLLECTION</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-5xl text-[#141414] font-normal tracking-[-0.01em]">Signature Fragrances</h2>
+      </div>
+      <span id="results-count" class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-[#F2EFE9] text-[11px] uppercase tracking-[0.16em] text-[#5C5852]">5 Fragrances</span>
+    </div>
+
+    <!-- Curvy Bento Filter & Search Dock -->
+    <div class="bg-[#F2EFE9]/85 rounded-[1.75rem] sm:rounded-[2rem] p-3.5 sm:p-5 mb-10 space-y-4 hairline">
+      <!-- Horizontal Scrollable Category Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- Search, Fragrance Family Tags & Sort Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pt-2 hairline-t">
+        <!-- Search Input + Mobile Filter Button -->
+        <div class="flex items-center gap-2.5 w-full lg:w-80">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-[#8C857B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="search"
+              id="catalog-search"
+              placeholder="Search Burberry, Chelsea, note..."
+              autocomplete="off"
+              class="luxury-input w-full pl-10 pr-9 py-2.5 rounded-full text-xs text-[#141414] placeholder:text-[#8C857B]"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              aria-label="Clear search"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#8C857B] hover:text-[#141414] p-1 cursor-pointer"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Mobile Filter Drawer Trigger -->
+          <button
+            type="button"
+            id="open-mobile-filter-btn"
+            class="lg:hidden relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAF9F6] hairline text-xs uppercase tracking-[0.14em] text-[#141414] shrink-0 cursor-pointer"
+          >
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>Filter</span>
+            <span
+              id="mobile-filter-badge"
+              class="hidden w-4 h-4 rounded-full bg-[#B89B72] text-[#FAF9F6] text-[9px] flex items-center justify-center"
+            >0</span>
+          </button>
+        </div>
+
+        <!-- Desktop Fragrance Family Pills & Sort -->
+        <div class="hidden lg:flex items-center justify-between gap-5 flex-1 lg:justify-end">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] uppercase tracking-[0.16em] text-[#8C857B] mr-0.5">Notes:</span>
+            <div id="family-pills" class="flex items-center gap-1.5"></div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="catalog-sort" class="text-[10px] uppercase tracking-[0.16em] text-[#8C857B]">Sort:</label>
+            <select
+              id="catalog-sort"
+              class="luxury-input px-4 py-2 rounded-full text-xs text-[#141414] cursor-pointer"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid: 2 Columns Mobile, 3 Tablet, 4 Desktop -->
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-x-4 gap-y-9 sm:gap-x-7 sm:gap-y-12"></div>
+
+    <!-- Empty Search/Filter State -->
+    <div id="empty-catalog-state" class="hidden py-20 px-6 text-center bg-[#F2EFE9]/60 rounded-[2rem]">
+      <p class="font-serif-luxury text-3xl text-[#141414]">No compositions match your selection</p>
+      <p class="text-xs text-[#5C5852] mt-2">Try clearing your search or exploring another olfactory family.</p>
+      <button
+        type="button"
+        id="reset-filters-btn"
+        class="mt-6 px-7 py-3 btn-outline-luxury text-[11px] uppercase tracking-[0.16em] rounded-full cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Curvy Bento Brand Story ("Our Promise") Section -->
+  <section id="craft" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 pb-16 sm:pb-24">
+    <div class="bg-[#F2EFE9] rounded-[2.25rem] sm:rounded-[3rem] p-6 sm:p-10 lg:p-16 hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#E8E3DA] shadow-[0_18px_45px_-18px_rgba(20,20,20,0.16)]">
+            <img
+              id="craft-image"
+              src="assets/images/craft-atelier.jpg"
+              alt="Artisanal perfumery ingredients"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <span id="craft-eyebrow" class="inline-block px-4 py-1.5 rounded-full bg-[#FAF9F6] text-[10px] uppercase tracking-[0.22em] text-[#B89B72] font-medium mb-4">OUR PROMISE</span>
+          <h2 id="craft-headline" class="font-serif-luxury text-3xl sm:text-5xl text-[#141414] leading-[1.08] font-normal">
+            Crafted With Passion. Blended for Every Moment.
+          </h2>
+          <p id="craft-lead" class="text-sm sm:text-base text-[#141414] leading-relaxed mt-6 max-w-xl">
+            Every Kadar Fragrances bottle is formulated with fine fragrance oils for skin-friendly, 8+ hour wear.
+          </p>
+          <p id="craft-body" class="text-xs sm:text-sm text-[#5C5852] leading-relaxed mt-4 max-w-xl">
+            Crafted in Kolachery, Kambil, Kannur, Kerala with direct WhatsApp ordering.
+          </p>
+
+          <div id="craft-pillars" class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-8 sm:mt-10 max-w-xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Curvy Luxury Footer -->
+  <footer id="concierge" class="bg-[#F2EFE9]/60 rounded-t-[2.5rem] sm:rounded-t-[3.5rem] hairline-t pt-14 sm:pt-16 pb-28 md:pb-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start pb-12 hairline-b">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3.5">
+            <img src="assets/images/kadar-logo.png" alt="Kadar Fragrances Logo" class="w-12 h-12 rounded-full shrink-0 shadow-sm" />
+            <div>
+              <p id="footer-brand" class="font-serif-luxury text-xl sm:text-2xl tracking-[0.22em] text-[#141414] leading-tight">KADAR FRAGRANCES</p>
+              <p id="footer-tagline" class="text-[11px] uppercase tracking-[0.18em] text-[#B89B72] mt-1">SCENT · STYLE · YOU</p>
+            </div>
+          </div>
+          <p class="text-xs text-[#5C5852] leading-relaxed mt-4 max-w-sm">
+            Feel the Essence of Elegance. Premium long-lasting 8+ hour fragrances crafted with fine oils — order directly via WhatsApp.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-xs text-[#5C5852]">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#141414] font-medium mb-3">Contact &amp; Location</p>
+          <p id="footer-address"></p>
+          <p id="footer-hours"></p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a id="footer-phone" href="https://wa.me/919633787764" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF9F6] hairline text-[11px] text-[#141414] hover:border-[#B89B72] transition-colors">+91 96337 87764</a>
+            <a href="https://www.instagram.com/kadar.fragrance/?utm_source=qr&r=nametag" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF9F6] hairline text-[11px] text-[#141414] hover:border-[#B89B72] transition-colors"><i data-lucide="instagram" class="w-3.5 h-3.5 text-[#B89B72]"></i><span>@kadar.fragrance</span></a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#141414] font-medium mb-3">Follow &amp; Explore</p>
+          <div id="footer-socials" class="flex flex-wrap md:flex-col gap-2.5"></div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#8C857B]">
+        <p id="footer-copyright">© 2026 KADAR FRAGRANCES. All rights reserved.</p>
+        <p class="tracking-[0.12em] uppercase text-[10px]">Kolachery, Kambil · Kannur, Kerala</p>
+        <p class="text-[11px] text-[#8C857B]">
+          Made by
+          <a href="https://optistackai.com" target="_blank" rel="noopener noreferrer" class="font-medium text-[#141414] hover:text-[#B89B72] underline decoration-[#B89B72]/50 underline-offset-4 transition-colors">OptiStack AI</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Pill Mobile Bag Summary Bar -->
+  <div
+    id="mobile-bag-bar"
+    class="md:hidden fixed bottom-3 left-3 right-3 z-30 bg-[#141414]/95 backdrop-blur-md text-[#FAF9F6] pl-5 pr-2.5 py-2.5 rounded-full shadow-2xl border border-white/10 translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-full bg-[#B89B72]/20 text-[#B89B72] flex items-center justify-center">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <p id="mobile-bag-count" class="text-[10px] uppercase tracking-[0.16em] text-[#B89B72]">0 items</p>
+          <p id="mobile-bag-total" class="font-serif-luxury text-lg leading-none mt-0.5">₹0</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="mobile-bag-open-btn"
+        class="px-5 py-2.5 bg-[#FAF9F6] text-[#141414] text-[11px] uppercase tracking-[0.15em] font-medium rounded-full flex items-center gap-1.5 cursor-pointer"
+      >
+        <span>View Bag</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Curvy WhatsApp Quick-Chat Button (Native <a> link) -->
+  <a
+    id="floating-wa-link"
+    href="https://wa.me/919633787764"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with concierge on WhatsApp"
+    class="floating-wa-btn fixed right-4 sm:right-6 bottom-5 z-30 w-12 sm:w-auto h-12 sm:px-5 rounded-full bg-[#141414] text-[#FAF9F6] border border-[#B89B72]/40 flex items-center justify-center gap-2 hover:bg-[#1E5941] hover:scale-105"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline text-[11px] uppercase tracking-[0.16em]">Concierge</span>
+  </a>
+
+  <!-- ========================================================================
+       CURVY PRODUCT DETAIL MODAL (SCENT PYRAMID, VARIANTS, WHATSAPP ENQUIRY)
+       ======================================================================== -->
+  <div
+    id="product-modal-backdrop"
+    class="drawer-backdrop fixed inset-0 z-50 bg-[#141414]/50 backdrop-blur-[4px] flex items-end sm:items-center justify-center sm:p-6"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-panel bg-[#FAF9F6] w-full sm:max-w-4xl max-h-[90vh] overflow-y-auto rounded-t-[2.25rem] sm:rounded-[2.25rem] shadow-2xl relative">
+      <button
+        type="button"
+        data-close-modal
+        aria-label="Close product details"
+        class="absolute top-6 right-6 md:top-5 md:right-5 z-20 w-10 h-10 rounded-full glass-surface shadow-sm flex items-center justify-center text-[#141414] hover:bg-[#141414] hover:text-[#FAF9F6] transition-colors cursor-pointer"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Product Image -->
+        <div class="md:col-span-5 p-4 pb-0 md:p-4 bg-[#FAF9F6]">
+          <div class="aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] bg-[#F2EFE9]">
+            <img id="modal-product-image" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="md:col-span-7 px-5 pt-5 pb-7 sm:p-8 lg:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-4 md:pr-12">
+              <span id="modal-category" class="px-3.5 py-1 rounded-full bg-[#F2EFE9] text-[10px] uppercase tracking-[0.18em] text-[#9A7F58] font-medium"></span>
+              <button
+                type="button"
+                id="modal-wishlist-btn"
+                aria-label="Save to wishlist"
+                class="w-9 h-9 rounded-full hairline flex items-center justify-center hover:border-[#B89B72] transition-colors cursor-pointer"
+              ></button>
+            </div>
+
+            <h3 id="modal-title" class="font-serif-luxury text-3xl sm:text-4xl text-[#141414] mt-3 leading-tight"></h3>
+            <p id="modal-subtitle" class="text-xs uppercase tracking-[0.16em] text-[#8C857B] mt-1"></p>
+
+            <div class="mt-4 flex items-baseline gap-2.5">
+              <span id="modal-price" class="text-xl font-medium text-[#141414]"></span>
+              <span id="modal-compare-price" class="hidden text-sm text-[#8C857B] line-through"></span>
+            </div>
+            <div id="modal-stock-status" class="mt-2"></div>
+
+            <p id="modal-description" class="text-xs sm:text-[13px] text-[#5C5852] leading-relaxed mt-5"></p>
+
+            <!-- Curvy Olfactory Pyramid Card -->
+            <div class="mt-6 p-5 bg-[#F2EFE9] rounded-[1.5rem]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Olfactory Pyramid</p>
+                <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.13em] text-[#5C5852]">
+                  <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6]">Wear: <strong id="modal-longevity" class="text-[#141414] font-medium"></strong></span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#FAF9F6]">Sillage: <strong id="modal-sillage" class="text-[#141414] font-medium"></strong></span>
+                </div>
+              </div>
+              <div class="space-y-3.5">
+                <div class="pyramid-tier">
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#9A7F58]">Top Notes</p>
+                  <div id="modal-top-notes" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                </div>
+                <div class="pyramid-tier">
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#9A7F58]">Heart Notes</p>
+                  <div id="modal-heart-notes" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                </div>
+                <div class="pyramid-tier">
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-[#9A7F58]">Base Notes</p>
+                  <div id="modal-base-notes" class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Size / Variant Selector -->
+            <div class="mt-6">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#5C5852] mb-2.5">Select Flacon Size</p>
+              <div id="modal-variants" class="flex flex-wrap gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Actions: Quantity, Add to Bag, Direct WhatsApp Enquiry -->
+          <div class="mt-7 pt-5 hairline-t space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center hairline rounded-full h-12 px-1 bg-[#F2EFE9]/60">
+                <button type="button" id="modal-qty-dec" aria-label="Decrease quantity" class="w-9 h-9 rounded-full flex items-center justify-center text-sm hover:bg-[#FAF9F6] cursor-pointer">−</button>
+                <span id="modal-qty-value" class="w-8 text-center text-xs font-medium">1</span>
+                <button type="button" id="modal-qty-inc" aria-label="Increase quantity" class="w-9 h-9 rounded-full flex items-center justify-center text-sm hover:bg-[#FAF9F6] cursor-pointer">+</button>
+              </div>
+              <button
+                type="button"
+                id="modal-add-to-bag"
+                class="btn-obsidian flex-1 h-12 px-6 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+              ></button>
+            </div>
+
+            <a
+              id="modal-wa-enquire"
+              href="https://wa.me/919633787764"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-luxury w-full h-11 px-5 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Enquire on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CURVY FLOATING SLIDE-OVER SHOPPING BAG & WHATSAPP CHECKOUT DRAWER
+       ======================================================================== -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[3px] flex justify-end sm:p-3">
+    <aside class="drawer-panel-right bg-[#FAF9F6] w-full max-w-md h-full rounded-l-[2rem] sm:rounded-[2rem] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="px-6 py-5 hairline-b flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-luxury text-2xl text-[#141414]">Shopping Bag</h3>
+          <p id="cart-drawer-count" class="text-[10px] uppercase tracking-[0.18em] text-[#8C857B] mt-0.5">0 Items</p>
+        </div>
+        <button type="button" data-close-cart aria-label="Close shopping bag" class="w-9 h-9 rounded-full bg-[#F2EFE9] flex items-center justify-center text-[#5C5852] hover:text-[#141414] cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div id="cart-shipping-bar" class="hidden px-6 py-3.5 bg-[#F2EFE9]/80 hairline-b"></div>
+
+      <!-- Items List -->
+      <div id="cart-items-list" class="flex-1 overflow-y-auto px-6 py-2"></div>
+
+      <!-- Checkout & WhatsApp Order Footer -->
+      <div id="cart-checkout-footer" class="hidden p-6 bg-[#F2EFE9] rounded-t-[1.75rem] hairline-t space-y-4">
+        <div class="flex items-baseline justify-between">
+          <span class="text-xs uppercase tracking-[0.18em] text-[#5C5852]">Subtotal</span>
+          <span id="cart-subtotal" class="font-serif-luxury text-2xl text-[#141414]">₹0</span>
+        </div>
+
+        <div class="space-y-2.5 pt-0.5">
+          <input
+            type="text"
+            id="checkout-name"
+            placeholder="Your Name (optional)"
+            class="luxury-input w-full px-4 py-2.5 rounded-2xl text-xs text-[#141414] placeholder:text-[#8C857B]"
+          />
+          <input
+            type="text"
+            id="checkout-notes"
+            placeholder="Delivery City or Gift Note (optional)"
+            class="luxury-input w-full px-4 py-2.5 rounded-2xl text-xs text-[#141414] placeholder:text-[#8C857B]"
+          />
+        </div>
+
+        <a
+          id="cart-wa-checkout"
+          href="https://wa.me/919633787764"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp w-full py-3.5 px-5 rounded-full text-[11px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2.5"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Order via WhatsApp</span>
+        </a>
+
+        <button
+          type="button"
+          id="copy-order-btn"
+          class="w-full py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#5C5852] hover:text-[#141414] transition-colors cursor-pointer"
+        >
+          Copy Itemized Order Text
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       CURVY FLOATING SLIDE-OVER WISHLIST DRAWER
+       ======================================================================== -->
+  <div id="wishlist-drawer-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[3px] flex justify-end sm:p-3">
+    <aside class="drawer-panel-right bg-[#FAF9F6] w-full max-w-md h-full rounded-l-[2rem] sm:rounded-[2rem] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 hairline-b flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-luxury text-2xl text-[#141414]">Saved Wardrobe</h3>
+          <p id="wishlist-drawer-count" class="text-[10px] uppercase tracking-[0.18em] text-[#8C857B] mt-0.5">0 Saved</p>
+        </div>
+        <button type="button" data-close-wishlist aria-label="Close wishlist" class="w-9 h-9 rounded-full bg-[#F2EFE9] flex items-center justify-center text-[#5C5852] hover:text-[#141414] cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="wishlist-items-list" class="flex-1 overflow-y-auto px-6 py-2"></div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       CURVY MOBILE FILTER & SORT SLIDE-OVER DRAWER
+       ======================================================================== -->
+  <div id="mobile-filter-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[3px] flex justify-end sm:p-3">
+    <aside class="drawer-panel-right bg-[#FAF9F6] w-full max-w-sm h-full rounded-l-[2rem] sm:rounded-[2rem] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 hairline-b flex items-center justify-between">
+        <h3 class="font-serif-luxury text-2xl text-[#141414]">Refine Selection</h3>
+        <button type="button" data-close-filter aria-label="Close filters" class="w-9 h-9 rounded-full bg-[#F2EFE9] flex items-center justify-center text-[#5C5852] hover:text-[#141414] cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-8">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#8C857B] mb-3">Fragrance Family</p>
+          <div id="mobile-family-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label for="mobile-catalog-sort" class="block text-[10px] uppercase tracking-[0.2em] text-[#8C857B] mb-3">Sort By</label>
+          <select id="mobile-catalog-sort" class="luxury-input w-full px-4 py-3 rounded-full text-xs text-[#141414]">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-6 bg-[#F2EFE9] rounded-t-[1.75rem] hairline-t flex items-center gap-3">
+        <button type="button" id="mobile-reset-filters" class="flex-1 py-3 btn-outline-luxury text-[11px] uppercase tracking-[0.16em] rounded-full cursor-pointer">
+          Reset
+        </button>
+        <button type="button" id="mobile-apply-filters" class="flex-1 py-3 btn-obsidian text-[11px] uppercase tracking-[0.16em] rounded-full cursor-pointer">
+          Apply
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       CURVY MOBILE NAVIGATION MENU DRAWER
+       ======================================================================== -->
+  <div id="mobile-menu-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[3px] flex justify-start sm:p-3">
+    <aside class="drawer-panel-left bg-[#FAF9F6] w-80 max-w-[85vw] h-full rounded-r-[2rem] sm:rounded-[2rem] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 hairline-b flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="assets/images/kadar-logo.png" alt="Kadar Fragrances Logo" class="w-8 h-8 rounded-full shrink-0" />
+          <span id="mobile-menu-brand" class="font-serif-luxury text-base tracking-[0.16em] text-[#141414] truncate">KADAR FRAGRANCES</span>
+        </div>
+        <button type="button" data-close-menu aria-label="Close menu" class="w-9 h-9 rounded-full bg-[#F2EFE9] flex items-center justify-center text-[#5C5852] hover:text-[#141414] cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <nav class="flex-1 p-6 flex flex-col gap-3 font-serif-luxury text-2xl text-[#141414]">
+        <a href="#collection" data-mobile-nav class="px-4 py-2.5 rounded-2xl hover:bg-[#F2EFE9] hover:text-[#B89B72] transition-colors">The Collection</a>
+        <a href="#craft" data-mobile-nav class="px-4 py-2.5 rounded-2xl hover:bg-[#F2EFE9] hover:text-[#B89B72] transition-colors">Our Promise</a>
+        <a href="#concierge" data-mobile-nav class="px-4 py-2.5 rounded-2xl hover:bg-[#F2EFE9] hover:text-[#B89B72] transition-colors">Contact &amp; Location</a>
+      </nav>
+      <div class="m-4 p-5 bg-[#F2EFE9] rounded-[1.5rem] text-xs text-[#5C5852] space-y-3">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-[#B89B72] mb-1">Direct Ordering</p>
+          <p>Select your fragrances and complete your order directly with our concierge on WhatsApp.</p>
+        </div>
+        <a href="https://www.instagram.com/kadar.fragrance/?utm_source=qr&r=nametag" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF9F6] hairline text-[11px] text-[#141414] font-medium">
+          <i data-lucide="instagram" class="w-3.5 h-3.5 text-[#B89B72]"></i>
+          <span>@kadar.fragrance</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Pill Toast Notification -->
+  <div
+    id="toast-container"
+    class="toast-hidden fixed bottom-20 md:bottom-6 left-1/2 z-50 bg-[#141414] text-[#FAF9F6] px-5 py-3 rounded-full shadow-2xl text-xs tracking-[0.05em] whitespace-nowrap inline-flex items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#B89B72]"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Centralized Data & Application Logic -->
+  <script src="js/data.js?v=20261227"></script>
+  <script src="js/app.js?v=20261227"></script>
+</body>
+</html>
