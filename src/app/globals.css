@@ -37,25 +37,46 @@ body {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, sans-serif;
 }
 
+/* Champagne Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #B89B72 0%, #D9C3A3 50%, #9A7F58 100%);
+  z-index: 60;
+  transform-origin: left center;
+  transition: width 0.08s linear;
+}
+
+/* Floating Pill Header */
 .header-pill {
-  background-color: rgba(250, 249, 246, 0.84);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(250, 249, 246, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(20, 20, 20, 0.07);
-  box-shadow: 0 8px 30px -10px rgba(20, 20, 20, 0.06);
+  box-shadow: 0 8px 30px -12px rgba(20, 20, 20, 0.07);
   transition: background-color 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
 }
 
 .header-pill.scrolled {
   background-color: rgba(250, 249, 246, 0.96);
-  box-shadow: 0 14px 36px -12px rgba(20, 20, 20, 0.12);
+  box-shadow: 0 14px 36px -12px rgba(20, 20, 20, 0.14);
 }
 
 .glass-surface {
   background-color: rgba(250, 249, 246, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.glass-pill {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  box-shadow: 0 4px 16px -6px rgba(20, 20, 20, 0.08);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -66,57 +87,86 @@ body {
   scrollbar-width: none;
 }
 
-.product-card {
-  border-radius: 2rem;
-  transition: transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury);
+/* Frameless Editorial Product Card */
+.editorial-card .editorial-img {
+  transition: transform 0.9s var(--ease-luxury);
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-}
-
-.product-card .product-img {
-  transition: transform 0.85s var(--ease-luxury);
-}
-
-.product-card:hover .product-img {
+.editorial-card:hover .editorial-img {
   transform: scale(1.06);
 }
 
+.editorial-card .editorial-frame {
+  transition: box-shadow 0.45s var(--ease-luxury), transform 0.45s var(--ease-luxury);
+}
+
+.editorial-card:hover .editorial-frame {
+  transform: translateY(-2px);
+}
+
+/* Story Hero Ken Burns & Progress Fill */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 7s var(--ease-luxury) forwards;
+}
+
+@keyframes storyFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-story-fill {
+  transform-origin: left center;
+  animation: storyFill 6s linear forwards;
+}
+
+/* Category & Family Pills */
 .pill-btn {
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-alabaster);
   color: var(--text-muted);
-  transition: all 0.3s var(--ease-luxury);
+  transition: all 0.25s var(--ease-luxury);
 }
 
 .pill-btn:hover {
   border-color: var(--text-obsidian);
   color: var(--text-obsidian);
-  transform: translateY(-1px);
 }
 
 .pill-btn.active {
   background-color: var(--text-obsidian);
   border-color: var(--text-obsidian);
   color: var(--bg-alabaster);
-  box-shadow: 0 8px 20px -6px rgba(20, 20, 20, 0.32);
+  box-shadow: 0 8px 20px -8px rgba(20, 20, 20, 0.35);
 }
 
 .family-pill {
-  border: 1px solid transparent;
-  background-color: rgba(250, 249, 246, 0.85);
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  background-color: rgba(255, 255, 255, 0.9);
   color: var(--text-muted);
-  transition: all 0.3s var(--ease-luxury);
+  transition: all 0.25s var(--ease-luxury);
 }
 
 .family-pill:hover {
   color: var(--text-obsidian);
-  background-color: #ffffff;
+  border-color: var(--text-obsidian);
 }
 
 .family-pill.active {
   background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
   color: #ffffff;
   box-shadow: 0 6px 16px -6px rgba(184, 155, 114, 0.55);
 }
@@ -140,12 +190,12 @@ body {
 }
 
 .floating-wa {
-  box-shadow: 0 14px 34px -8px rgba(20, 20, 20, 0.32);
+  box-shadow: 0 14px 34px -8px rgba(20, 20, 20, 0.38);
   transition: transform 0.35s var(--ease-luxury), background-color 0.35s var(--ease-luxury);
 }
 
 .floating-wa:hover {
-  transform: translateY(-3px) scale(1.03);
+  transform: translateY(-2px) scale(1.04);
   background-color: #25D366;
 }
 
@@ -161,7 +211,7 @@ body {
 }
 
 .animate-modal-in {
-  animation: modalIn 0.35s var(--ease-luxury) forwards;
+  animation: modalIn 0.32s var(--ease-luxury) forwards;
 }
 
 @keyframes drawerInRight {
@@ -174,5 +224,18 @@ body {
 }
 
 .animate-drawer-right {
-  animation: drawerInRight 0.38s var(--ease-luxury) forwards;
+  animation: drawerInRight 0.35s var(--ease-luxury) forwards;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.32s var(--ease-luxury) forwards;
 }
