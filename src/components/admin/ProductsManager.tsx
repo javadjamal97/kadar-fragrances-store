@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Eye,
   EyeOff,
@@ -135,6 +136,7 @@ export default function ProductsManager({
   categories,
   families,
 }: Props) {
+  const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [search, setSearch] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
@@ -145,6 +147,23 @@ export default function ProductsManager({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    const isNew = searchParams.get("new");
+    const editId = searchParams.get("edit");
+    if (isNew === "1") {
+      setForm(makeEmptyForm(categories, families));
+      setError(null);
+      setModalOpen(true);
+    } else if (editId) {
+      const target = initialProducts.find((p) => p.id === editId);
+      if (target) {
+        setForm(productToForm(target));
+        setError(null);
+        setModalOpen(true);
+      }
+    }
+  }, [searchParams, initialProducts, categories, families]);
 
   const notify = (msg: string) => {
     setToast(msg);

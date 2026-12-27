@@ -5,20 +5,18 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ExternalLink,
-  LayoutDashboard,
+  Home,
   Loader2,
   LogOut,
   Package,
   Settings,
-  ShoppingBag,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin", label: "Home", icon: Home },
   { href: "/admin/products", label: "Products", icon: Package },
-  { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/admin/settings", label: "Content", icon: Settings },
 ];
 
 const UNLOCK_FLAG = "kadar_admin_tab_unlocked";
@@ -191,7 +189,7 @@ export default function AdminShell({
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#141414]/10 grid grid-cols-4 px-2 py-2">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#141414]/10 grid grid-cols-3 px-2 py-2">
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active =
             href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);

@@ -1,255 +1,209 @@
 import Link from "next/link";
 import {
-  AlertTriangle,
   ArrowRight,
-  IndianRupee,
-  MessageCircle,
+  ExternalLink,
+  Film,
   Package,
-  ShoppingBag,
+  Plus,
+  Settings,
+  Sparkles,
 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { formatPrice, ORDER_STATUS_META } from "@/lib/format";
-import type { Order, Product } from "@/lib/types";
+import { formatPrice, getStartingPrice } from "@/lib/format";
+import type { Product } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   const { supabase } = await requireAdmin();
 
-  const thirtyDaysAgo = new Date(
-    Date.now() - 30 * 24 * 60 * 60 * 1000
-  ).toISOString();
+  const { data } = await supabase
+    .from("products")
+    .select("id, name, category, family, image_url, in_stock, is_active, featured_order, product_variants(price, size)")
+    .order("featured_order", { ascending: true })
+    .order("created_at", { ascending: false });
 
-  const [productsRes, ordersRes, eventsRes] = await Promise.all([
-    supabase
-      .from("products")
-      .select("id, name, in_stock, is_active, image_url, category"),
-    supabase
-      .from("orders")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(100),
-    supabase
-      .from("analytics_events")
-      .select("event_type, product_id")
-      .gte("created_at", thirtyDaysAgo),
-  ]);
-
-  const products = (productsRes.data as Pick<
+  const products = (data as unknown as Pick<
     Product,
-    "id" | "name" | "in_stock" | "is_active" | "image_url" | "category"
+    | "id"
+    | "name"
+    | "category"
+    | "family"
+    | "image_url"
+    | "in_stock"
+    | "is_active"
+    | "featured_order"
+    | "product_variants"
   >[]) || [];
-  const orders = (ordersRes.data as Order[]) || [];
-  const events = eventsRes.data || [];
 
-  const confirmedStatuses = new Set(["confirmed", "packed", "shipped", "delivered"]);
-  const confirmedRevenue = orders
-    .filter((o) => confirmedStatuses.has(o.status))
-    .reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const visibleCount = products.filter((p) => p.is_active).length;
 
-  const pendingOrders = orders.filter((o) => o.status === "pending").length;
-  const activeProducts = products.filter((p) => p.is_active).length;
-  const outOfStockCount = products.filter((p) => p.is_active && !p.in_stock).length;
-  const waClicks = events.filter((e) => e.event_type === "whatsapp_enquiry").length;
-
-  // Status counts
-  const statusCounts: Record<string, number> = {
-    pending: 0,
-    confirmed: 0,
-    packed: 0,
-    shipped: 0,
-    delivered: 0,
-    cancelled: 0,
-  };
-  for (const o of orders) {
-    statusCounts[o.status] = (statusCounts[o.status] || 0) + 1;
-  }
-
-  // Top viewed products
-  const viewCounts = new Map<string, number>();
-  for (const ev of events) {
-    if (ev.event_type === "product_view" && ev.product_id) {
-      viewCounts.set(ev.product_id, (viewCounts.get(ev.product_id) || 0) + 1);
-    }
-  }
-  const topViewed = products
-    .map((p) => ({ ...p, views: viewCounts.get(p.id) || 0 }))
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 5);
-
-  const recentOrders = orders.slice(0, 8);
-
-  const kpis = [
+  const actions = [
     {
-      label: "Confirmed Revenue",
-      value: formatPrice(confirmedRevenue),
-      sub: "Confirmed → Delivered",
-      icon: IndianRupee,
+      href: "/admin/products?new=1",
+      title: "Add New Perfume",
+      desc: "Upload a photo, set name, size & price",
+      icon: Plus,
+      dark: true,
     },
     {
-      label: "Pending Orders",
-      value: String(pendingOrders),
-      sub: `${orders.length} total orders`,
-      icon: ShoppingBag,
+      href: "/admin/products",
+      title: "Edit / Delete Perfumes",
+      desc: `Change prices, stock, photos (${products.length} total)`,
+      icon: Package,
+      dark: false,
     },
     {
-      label: "Active Products",
-      value: String(activeProducts),
-      sub: outOfStockCount > 0 ? `${outOfStockCount} out of stock` : "All in stock",
-      icon: outOfStockCount > 0 ? AlertTriangle : Package,
+      href: "/admin/settings#media",
+      title: "Change Video & Banner",
+      desc: "Upload campaign video or hero photo",
+      icon: Film,
+      dark: false,
     },
     {
-      label: "WhatsApp Enquiries",
-      value: String(waClicks),
-      sub: "Last 30 days",
-      icon: MessageCircle,
+      href: "/admin/settings",
+      title: "Edit Website Text",
+      desc: "WhatsApp number, address, categories",
+      icon: Settings,
+      dark: false,
     },
   ];
 
   return (
     <div className="space-y-8">
+      {/* Friendly Welcome Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A7F58]">
-            Overview
+        <div className="space-y-1">
+          <p className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#9A7F58]">
+            <Sparkles className="w-3.5 h-3.5" />
+            Easy Store Manager
           </p>
-          <h1 className="font-serif-luxury text-3xl sm:text-4xl text-[#141414] mt-0.5">
-            Store Dashboard
+          <h1 className="font-serif-luxury text-3xl sm:text-5xl text-[#141414]">
+            What do you want to update?
           </h1>
+          <p className="text-sm text-[#5C5852]">
+            {visibleCount} perfume{visibleCount === 1 ? "" : "s"} currently live
+            on your website. Tap any card below.
+          </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/admin/products"
-            className="px-5 py-2.5 rounded-full bg-[#141414] text-[#FAF9F6] text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#B89B72] transition-colors"
-          >
-            + Manage Products
-          </Link>
-        </div>
+
+        <Link
+          href="/"
+          target="_blank"
+          className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#141414]/12 text-xs uppercase tracking-[0.14em] font-medium text-[#141414] hover:border-[#141414] transition-colors"
+        >
+          <span>View Website</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </Link>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {kpis.map(({ label, value, sub, icon: Icon }) => (
-          <div
-            key={label}
-            className="bg-white rounded-3xl p-5 border border-[#141414]/6 shadow-[0_10px_30px_-18px_rgba(20,20,20,0.12)]"
+      {/* 4 Big Simple Action Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {actions.map(({ href, title, desc, icon: Icon, dark }) => (
+          <Link
+            key={href}
+            href={href}
+            className={`group rounded-[1.75rem] p-6 border transition-all active:scale-[0.98] flex items-center gap-4 ${
+              dark
+                ? "bg-[#141414] text-[#FAF9F6] border-[#141414] shadow-[0_18px_40px_-20px_rgba(20,20,20,0.45)] hover:bg-[#242424]"
+                : "bg-white text-[#141414] border-[#141414]/8 shadow-[0_12px_32px_-20px_rgba(20,20,20,0.14)] hover:border-[#B89B72]"
+            }`}
           >
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[10px] uppercase tracking-[0.15em] text-[#5C5852]">
-                {label}
-              </span>
-              <span className="w-8 h-8 rounded-full bg-[#F2EFE9] flex items-center justify-center text-[#9A7F58]">
-                <Icon className="w-4 h-4" />
-              </span>
+            <span
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                dark
+                  ? "bg-[#B89B72] text-[#141414]"
+                  : "bg-[#F2EFE9] text-[#9A7F58] group-hover:bg-[#141414] group-hover:text-[#FAF9F6] transition-colors"
+              }`}
+            >
+              <Icon className="w-6 h-6" />
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="font-serif-luxury text-2xl leading-tight">
+                {title}
+              </p>
+              <p
+                className={`text-xs mt-1 ${
+                  dark ? "text-white/75" : "text-[#5C5852]"
+                }`}
+              >
+                {desc}
+              </p>
             </div>
-            <p className="font-serif-luxury text-3xl text-[#141414] tabular-nums">
-              {value}
-            </p>
-            <p className="text-[11px] text-[#9A7F58] mt-1">{sub}</p>
-          </div>
+            <ArrowRight
+              className={`w-5 h-5 shrink-0 transition-transform group-hover:translate-x-1 ${
+                dark ? "text-[#B89B72]" : "text-[#9A7F58]"
+              }`}
+            />
+          </Link>
         ))}
       </div>
 
-      {/* Order Pipeline */}
-      <div className="bg-white rounded-3xl p-6 border border-[#141414]/6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-serif-luxury text-2xl">Order Pipeline</h2>
+      {/* Quick List of Current Perfumes */}
+      <div className="bg-white rounded-[2rem] p-5 sm:p-6 border border-[#141414]/6 space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="font-serif-luxury text-2xl text-[#141414]">
+              Your Perfumes ({products.length})
+            </h2>
+            <p className="text-xs text-[#5C5852]">
+              Tap any perfume to edit its photo, price, or delete it.
+            </p>
+          </div>
           <Link
-            href="/admin/orders"
-            className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.14em] text-[#9A7F58] hover:text-[#141414]"
+            href="/admin/products"
+            className="text-xs uppercase tracking-[0.14em] text-[#9A7F58] hover:text-[#141414] font-medium whitespace-nowrap"
           >
-            View All <ArrowRight className="w-3.5 h-3.5" />
+            Manage All →
           </Link>
         </div>
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-          {Object.entries(ORDER_STATUS_META).map(([key, meta]) => (
-            <div
-              key={key}
-              className="rounded-2xl bg-[#FAF9F6] border border-[#141414]/5 p-3 text-center"
-            >
-              <p className="text-[10px] uppercase tracking-[0.12em] text-[#5C5852]">
-                {meta.label}
-              </p>
-              <p className="font-serif-luxury text-2xl text-[#141414] mt-1 tabular-nums">
-                {statusCounts[key] || 0}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Orders */}
-        <div className="lg:col-span-2 bg-white rounded-3xl p-6 border border-[#141414]/6">
-          <h2 className="font-serif-luxury text-2xl mb-4">Recent Orders</h2>
-          {recentOrders.length === 0 ? (
-            <p className="text-sm text-[#5C5852] py-10 text-center">
-              No WhatsApp orders yet. Once customers check out from your store,
-              they will appear here automatically.
+        {products.length === 0 ? (
+          <div className="text-center py-10 space-y-3">
+            <p className="text-sm text-[#5C5852]">
+              You don&apos;t have any perfumes yet.
             </p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] border-b border-[#141414]/8">
-                    <th className="text-left pb-3">Order</th>
-                    <th className="text-left pb-3">Customer</th>
-                    <th className="text-left pb-3">Status</th>
-                    <th className="text-right pb-3">Total</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#141414]/6">
-                  {recentOrders.map((order) => {
-                    const meta =
-                      ORDER_STATUS_META[order.status] ||
-                      ORDER_STATUS_META.pending;
-                    return (
-                      <tr key={order.id}>
-                        <td className="py-3 font-medium">{order.order_code}</td>
-                        <td className="py-3 text-[#5C5852]">
-                          {order.customer_name}
-                        </td>
-                        <td className="py-3">
-                          <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-[0.1em] border ${meta.badgeClass}`}
-                          >
-                            {meta.label}
-                          </span>
-                        </td>
-                        <td className="py-3 text-right font-semibold tabular-nums">
-                          {formatPrice(order.total)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-
-        {/* Top Viewed Products */}
-        <div className="bg-white rounded-3xl p-6 border border-[#141414]/6">
-          <h2 className="font-serif-luxury text-2xl mb-4">Top Fragrances</h2>
-          <div className="space-y-3">
-            {topViewed.map((p) => (
-              <div key={p.id} className="flex items-center gap-3">
+            <Link
+              href="/admin/products?new=1"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141414] text-[#FAF9F6] text-xs uppercase tracking-[0.14em]"
+            >
+              <Plus className="w-4 h-4" />
+              Add Your First Perfume
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {products.map((p) => (
+              <Link
+                key={p.id}
+                href={`/admin/products?edit=${p.id}`}
+                className="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF9F6] border border-[#141414]/6 hover:border-[#B89B72] transition-colors"
+              >
                 <img
                   src={p.image_url}
                   alt={p.name}
-                  className="w-11 h-11 rounded-xl object-cover bg-[#F2EFE9]"
+                  className="w-14 h-14 rounded-xl object-cover bg-[#F2EFE9] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm truncate">{p.name}</p>
-                  <p className="text-[11px] text-[#5C5852]">{p.category}</p>
+                  <p className="font-serif-luxury text-xl leading-tight truncate text-[#141414]">
+                    {p.name}
+                  </p>
+                  <p className="text-xs text-[#5C5852] tabular-nums">
+                    {formatPrice(getStartingPrice(p.product_variants))} ·{" "}
+                    {p.in_stock ? (
+                      <span className="text-emerald-700">In Stock</span>
+                    ) : (
+                      <span className="text-rose-600">Out of Stock</span>
+                    )}
+                  </p>
                 </div>
-                <span className="text-xs font-medium text-[#9A7F58] tabular-nums">
-                  {p.views} views
+                <span className="px-3 py-1.5 rounded-full bg-white border border-[#141414]/10 text-[10px] uppercase tracking-[0.12em] font-medium text-[#141414] shrink-0">
+                  Edit
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

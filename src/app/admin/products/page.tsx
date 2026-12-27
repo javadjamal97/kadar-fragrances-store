@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import ProductsManager from "@/components/admin/ProductsManager";
 import { requireAdmin } from "@/lib/auth";
 import type { Product, Taxonomy } from "@/lib/types";
@@ -32,12 +33,14 @@ export default async function AdminProductsPage() {
     .map((t) => t.name);
 
   return (
-    <ProductsManager
-      initialProducts={products}
-      categories={categories.length ? categories : ["Men", "Women", "Unisex"]}
-      families={
-        families.length ? families : ["Woody", "Fresh", "Oriental", "Floral"]
-      }
-    />
+    <Suspense fallback={<div className="p-6 text-sm text-[#5C5852]">Loading perfumes…</div>}>
+      <ProductsManager
+        initialProducts={products}
+        categories={categories.length ? categories : ["Men", "Women", "Unisex"]}
+        families={
+          families.length ? families : ["Woody", "Fresh", "Oriental", "Floral"]
+        }
+      />
+    </Suspense>
   );
 }

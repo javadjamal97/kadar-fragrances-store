@@ -313,7 +313,10 @@ export default function SettingsManager({
         </section>
 
         {/* Hero & Media */}
-        <section className="bg-white rounded-3xl p-6 border border-[#141414]/6 space-y-4">
+        <section
+          id="media"
+          className="bg-white rounded-3xl p-6 border border-[#141414]/6 space-y-4 scroll-mt-20"
+        >
           <h2 className="font-serif-luxury text-2xl">Hero Banner & Video</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
