@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ExternalLink,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Package,
   Settings,
@@ -19,6 +21,8 @@ const NAV_ITEMS = [
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
+const UNLOCK_FLAG = "kadar_admin_tab_unlocked";
+
 export default function AdminShell({
   userEmail,
   children,
@@ -28,12 +32,54 @@ export default function AdminShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [verified, setVerified] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  // Strictly require explicit login when opening /admin in a fresh tab or browser session
+  useEffect(() => {
+    let unlocked = false;
+    try {
+      unlocked = sessionStorage.getItem(UNLOCK_FLAG) === "1";
+    } catch {
+      unlocked = false;
+    }
+
+    if (!unlocked) {
+      const supabase = createClient();
+      void supabase.auth.signOut().finally(() => {
+        router.replace("/admin/login");
+      });
+      return;
+    }
+
+    setVerified(true);
+  }, [router]);
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
 
   async function handleSignOut() {
+    try {
+      sessionStorage.removeItem(UNLOCK_FLAG);
+    } catch {
+      // ignore
+    }
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push("/admin/login");
+    router.replace("/admin/login");
     router.refresh();
+  }
+
+  if (!verified) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center p-4">
+        <div className="flex flex-col items-center gap-3 text-[#5C5852]">
+          <Loader2 className="w-6 h-6 animate-spin text-[#B89B72]" />
+          <p className="text-xs uppercase tracking-[0.16em]">Checking access…</p>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -60,17 +106,26 @@ export default function AdminShell({
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active =
               href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+            const loading = pendingHref === href && !active;
             return (
               <Link
                 key={href}
                 href={href}
+                prefetch
+                onClick={() => {
+                  if (!active) setPendingHref(href);
+                }}
                 className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs uppercase tracking-[0.14em] font-medium transition-colors ${
-                  active
+                  active || loading
                     ? "bg-[#B89B72] text-[#141414]"
                     : "text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                {loading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Icon className="w-4 h-4" />
+                )}
                 {label}
               </Link>
             );
@@ -140,15 +195,24 @@ export default function AdminShell({
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active =
             href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+          const loading = pendingHref === href && !active;
           return (
             <Link
               key={href}
               href={href}
-              className={`flex flex-col items-center gap-1 py-1.5 rounded-xl text-[10px] uppercase tracking-[0.1em] font-medium ${
-                active ? "text-[#9A7F58]" : "text-[#5C5852]"
+              prefetch
+              onClick={() => {
+                if (!active) setPendingHref(href);
+              }}
+              className={`flex flex-col items-center gap-1 py-1.5 rounded-xl text-[10px] uppercase tracking-[0.1em] font-medium transition-colors active:scale-95 ${
+                active || loading ? "text-[#9A7F58]" : "text-[#5C5852]"
               }`}
             >
-              <Icon className="w-5 h-5" />
+              {loading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Icon className="w-5 h-5" />
+              )}
               {label}
             </Link>
           );

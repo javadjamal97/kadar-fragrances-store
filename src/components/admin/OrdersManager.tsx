@@ -38,6 +38,13 @@ export default function OrdersManager({ initialOrders }: Props) {
   });
 
   async function updateStatus(order: Order, nextStatus: OrderStatus) {
+    const prevStatus = order.status;
+    // Instant optimistic update
+    setOrders((prev) =>
+      prev.map((o) => (o.id === order.id ? { ...o, status: nextStatus } : o))
+    );
+    notify(`${order.order_code} → ${ORDER_STATUS_META[nextStatus].label}`);
+
     const supabase = createClient();
     const { error } = await supabase
       .from("orders")
@@ -45,14 +52,11 @@ export default function OrdersManager({ initialOrders }: Props) {
       .eq("id", order.id);
 
     if (error) {
+      setOrders((prev) =>
+        prev.map((o) => (o.id === order.id ? { ...o, status: prevStatus } : o))
+      );
       notify(`Error: ${error.message}`);
-      return;
     }
-
-    setOrders((prev) =>
-      prev.map((o) => (o.id === order.id ? { ...o, status: nextStatus } : o))
-    );
-    notify(`${order.order_code} → ${ORDER_STATUS_META[nextStatus].label}`);
   }
 
   async function saveInternalNotes(order: Order, notes: string) {
@@ -68,16 +72,22 @@ export default function OrdersManager({ initialOrders }: Props) {
         )
       );
       notify(`Notes saved for ${order.order_code}`);
+    } else {
+      notify(`Error: ${error.message}`);
     }
   }
 
   async function deleteOrder(order: Order) {
     if (!window.confirm(`Delete order ${order.order_code}?`)) return;
+    const previous = orders;
+    setOrders((prev) => prev.filter((o) => o.id !== order.id));
+    notify(`Deleted ${order.order_code}`);
+
     const supabase = createClient();
     const { error } = await supabase.from("orders").delete().eq("id", order.id);
-    if (!error) {
-      setOrders((prev) => prev.filter((o) => o.id !== order.id));
-      notify(`Deleted ${order.order_code}`);
+    if (error) {
+      setOrders(previous);
+      notify(`Error: ${error.message}`);
     }
   }
 

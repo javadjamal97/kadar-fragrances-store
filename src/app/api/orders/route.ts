@@ -18,9 +18,9 @@ export async function POST(request: Request) {
     const supabase = await createClient();
     const data = parsed.data;
 
-    const { data: rpcResult, error: rpcError } = await supabase.rpc(
-      "create_whatsapp_order",
-      {
+    // Run order creation RPC and store settings lookup in parallel to halve latency
+    const [rpcRes, settingsRes] = await Promise.all([
+      supabase.rpc("create_whatsapp_order", {
         p_customer_name: data.customerName,
         p_customer_phone: data.customerPhone || null,
         p_customer_city: data.customerCity || null,
@@ -28,21 +28,23 @@ export async function POST(request: Request) {
         p_customer_notes: data.customerNotes || null,
         p_source: data.source,
         p_items: data.items,
-      }
-    );
+      }),
+      supabase
+        .from("store_settings")
+        .select("brand_name, whatsapp_number, currency_symbol, currency_locale")
+        .eq("id", 1)
+        .maybeSingle(),
+    ]);
 
-    if (rpcError) {
+    if (rpcRes.error) {
       return NextResponse.json(
-        { error: rpcError.message || "Could not create order" },
+        { error: rpcRes.error.message || "Could not create order" },
         { status: 400 }
       );
     }
 
-    const { data: settings } = await supabase
-      .from("store_settings")
-      .select("brand_name, whatsapp_number, currency_symbol, currency_locale")
-      .eq("id", 1)
-      .maybeSingle();
+    const rpcResult = rpcRes.data;
+    const settings = settingsRes.data;
 
     const symbol = settings?.currency_symbol || "₹";
     const locale = settings?.currency_locale || "en-IN";

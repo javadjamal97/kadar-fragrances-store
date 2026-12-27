@@ -27,7 +27,7 @@ export async function getAdminContext() {
 
 export async function requireAdmin() {
   const ctx = await getAdminContext();
-  if (!ctx.user) {
+  if (!ctx.user || !ctx.isAdmin) {
     redirect("/admin/login");
   }
   return ctx;

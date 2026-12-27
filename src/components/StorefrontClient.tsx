@@ -281,6 +281,8 @@ export default function StorefrontClient({
 
     if (!customerName.trim()) {
       setCheckoutError("Please enter your name so we can prepare your order.");
+      const nameInput = document.getElementById("checkout-name-input");
+      if (nameInput) nameInput.focus();
       return;
     }
 
@@ -318,8 +320,16 @@ export default function StorefrontClient({
       setCart([]);
       notify(`Order ${data.orderCode} saved! Opening WhatsApp…`);
 
-      // Open WhatsApp safely in a new tab/app
-      window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      // Mobile browsers (especially iOS Safari) block window.open after async fetch;
+      // direct navigation opens WhatsApp app reliably without popup blockers.
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        setTimeout(() => {
+          window.location.assign(data.whatsappUrl);
+        }, 120);
+      } else {
+        window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      }
     } catch {
       setCheckoutError("Network error. Please try again.");
     } finally {
@@ -1224,11 +1234,15 @@ export default function StorefrontClient({
                       Your Details (for Order ID)
                     </p>
                     <input
+                      id="checkout-name-input"
                       type="text"
-                      required
                       value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
+                      onChange={(e) => {
+                        setCustomerName(e.target.value);
+                        if (checkoutError) setCheckoutError(null);
+                      }}
                       placeholder="Full Name *"
+                      autoComplete="name"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                     />
                     <div className="grid grid-cols-2 gap-2">
@@ -1237,6 +1251,7 @@ export default function StorefrontClient({
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
                         placeholder="Phone (optional)"
+                        autoComplete="tel"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                       />
                       <input
@@ -1244,6 +1259,7 @@ export default function StorefrontClient({
                         value={customerCity}
                         onChange={(e) => setCustomerCity(e.target.value)}
                         placeholder="City (optional)"
+                        autoComplete="address-level2"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                       />
                     </div>
@@ -1252,6 +1268,7 @@ export default function StorefrontClient({
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
                       placeholder="Delivery Address (optional)"
+                      autoComplete="street-address"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                     />
                     <input
@@ -1261,11 +1278,6 @@ export default function StorefrontClient({
                       placeholder="Gift note / special request (optional)"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                     />
-                    {checkoutError && (
-                      <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
-                        {checkoutError}
-                      </p>
-                    )}
                   </form>
                 </>
               )}
@@ -1273,6 +1285,11 @@ export default function StorefrontClient({
 
             {cart.length > 0 && !confirmedOrder && (
               <div className="p-6 border-t border-[#141414]/8 bg-white space-y-3">
+                {checkoutError && (
+                  <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+                    {checkoutError}
+                  </p>
+                )}
                 <div className="space-y-1 text-xs text-[#5C5852]">
                   <div className="flex justify-between">
                     <span>Subtotal</span>
@@ -1291,10 +1308,10 @@ export default function StorefrontClient({
                   type="submit"
                   form="wa-checkout-form"
                   disabled={checkoutBusy}
-                  className="wa-btn w-full py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="wa-btn w-full py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 disabled:opacity-60 active:scale-[0.98] transition-transform"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  {checkoutBusy ? "Saving Order…" : "Order on WhatsApp"}
+                  {checkoutBusy ? "Preparing WhatsApp…" : "Order on WhatsApp"}
                 </button>
               </div>
             )}

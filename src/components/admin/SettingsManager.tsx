@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Save, Trash2, Upload } from "lucide-react";
+import { KeyRound, Plus, Save, Trash2, Upload } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { StoreSettings, Taxonomy } from "@/lib/types";
 
@@ -20,6 +20,13 @@ export default function SettingsManager({
   const [newFamily, setNewFamily] = useState("");
   const [saving, setSaving] = useState(false);
   const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwBusy, setPwBusy] = useState(false);
+  const [pwMessage, setPwMessage] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const notify = (msg: string) => {
@@ -62,9 +69,58 @@ export default function SettingsManager({
         notify(`Error: ${error.message}`);
         return;
       }
-      notify("Store settings saved!");
+      void fetch("/api/revalidate", { method: "POST" });
+      notify("Store settings saved & live!");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handlePasswordChange(e: React.FormEvent) {
+    e.preventDefault();
+    setPwMessage(null);
+    if (newPassword.length < 10) {
+      setPwMessage({
+        type: "err",
+        text: "Password must be at least 10 characters long.",
+      });
+      return;
+    }
+    if (
+      !/[A-Z]/.test(newPassword) ||
+      !/[a-z]/.test(newPassword) ||
+      !/[0-9]/.test(newPassword) ||
+      !/[^A-Za-z0-9]/.test(newPassword)
+    ) {
+      setPwMessage({
+        type: "err",
+        text: "Include uppercase, lowercase, a number, and a symbol (e.g. @ # !).",
+      });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwMessage({ type: "err", text: "Passwords do not match." });
+      return;
+    }
+
+    setPwBusy(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+      if (error) {
+        setPwMessage({ type: "err", text: error.message });
+        return;
+      }
+      setNewPassword("");
+      setConfirmPassword("");
+      setPwMessage({
+        type: "ok",
+        text: "Admin password updated! Update your saved password in Safari / Chrome next login.",
+      });
+    } finally {
+      setPwBusy(false);
     }
   }
 
@@ -89,7 +145,7 @@ export default function SettingsManager({
         .from("store-media")
         .getPublicUrl(path);
       setSettings((prev) => ({ ...prev, [field]: pub.publicUrl }));
-      notify("Media uploaded! Click Save Settings to publish.");
+      notify("Media uploaded! Click Save All Settings to publish.");
     } finally {
       setUploadingField(null);
     }
@@ -115,16 +171,22 @@ export default function SettingsManager({
     setTaxonomies((prev) => [...prev, data as Taxonomy]);
     if (type === "category") setNewCategory("");
     else setNewFamily("");
+    void fetch("/api/revalidate", { method: "POST" });
     notify(`Added ${name}`);
   }
 
   async function deleteTaxonomy(id: string) {
+    const previous = taxonomies;
+    setTaxonomies((prev) => prev.filter((t) => t.id !== id));
     const supabase = createClient();
     const { error } = await supabase.from("taxonomies").delete().eq("id", id);
-    if (!error) {
-      setTaxonomies((prev) => prev.filter((t) => t.id !== id));
-      notify("Removed filter tag");
+    if (error) {
+      setTaxonomies(previous);
+      notify(`Error: ${error.message}`);
+      return;
     }
+    void fetch("/api/revalidate", { method: "POST" });
+    notify("Removed filter tag");
   }
 
   return (
@@ -464,6 +526,57 @@ export default function SettingsManager({
             </button>
           </div>
         </div>
+      </section>
+
+      {/* Admin Security / Password */}
+      <section className="bg-white rounded-3xl p-6 border border-[#141414]/6 space-y-4">
+        <div className="flex items-center gap-2.5">
+          <KeyRound className="w-5 h-5 text-[#9A7F58]" />
+          <h2 className="font-serif-luxury text-2xl">Admin Password</h2>
+        </div>
+        <p className="text-xs text-[#5C5852]">
+          Use at least 10 characters with uppercase, lowercase, a number, and a
+          symbol.
+        </p>
+        <form
+          onSubmit={handlePasswordChange}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start"
+        >
+          <input
+            type="password"
+            autoComplete="new-password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            placeholder="New strong password"
+            className="px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#141414]/12 text-sm"
+          />
+          <input
+            type="password"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Confirm new password"
+            className="px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#141414]/12 text-sm"
+          />
+          <button
+            type="submit"
+            disabled={pwBusy}
+            className="px-5 py-2.5 rounded-full bg-[#141414] text-[#FAF9F6] text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#B89B72] transition-colors disabled:opacity-50"
+          >
+            {pwBusy ? "Updating…" : "Update Password"}
+          </button>
+        </form>
+        {pwMessage && (
+          <p
+            className={`text-xs rounded-xl px-3.5 py-2.5 border ${
+              pwMessage.type === "ok"
+                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                : "bg-rose-50 text-rose-700 border-rose-200"
+            }`}
+          >
+            {pwMessage.text}
+          </p>
+        )}
       </section>
 
       {toast && (

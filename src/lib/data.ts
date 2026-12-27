@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { Product, StoreSettings, Taxonomy } from "@/lib/types";
 
 export const DEFAULT_SETTINGS: StoreSettings = {
@@ -58,7 +58,7 @@ export async function getStoreData(): Promise<{
   categories: string[];
   families: string[];
 }> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const [settingsRes, productsRes, taxRes] = await Promise.all([
     supabase.from("store_settings").select("*").eq("id", 1).maybeSingle(),

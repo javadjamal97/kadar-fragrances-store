@@ -308,6 +308,7 @@ export default function ProductsManager({
       if (varErr) throw varErr;
 
       await refreshProducts();
+      void fetch("/api/revalidate", { method: "POST" });
       setModalOpen(false);
       notify(form.id ? "Product updated!" : "New product added!");
     } catch (err: unknown) {
@@ -322,16 +323,8 @@ export default function ProductsManager({
   }
 
   async function toggleField(p: Product, field: "in_stock" | "is_active") {
-    const supabase = createClient();
     const nextVal = !p[field];
-    const { error: updErr } = await supabase
-      .from("products")
-      .update({ [field]: nextVal })
-      .eq("id", p.id);
-    if (updErr) {
-      notify(`Error: ${updErr.message}`);
-      return;
-    }
+    // Instant optimistic UI update
     setProducts((prev) =>
       prev.map((item) =>
         item.id === p.id ? { ...item, [field]: nextVal } : item
@@ -342,23 +335,44 @@ export default function ProductsManager({
         ? `${p.name} marked ${nextVal ? "In Stock" : "Out of Stock"}`
         : `${p.name} ${nextVal ? "visible on store" : "hidden from store"}`
     );
+
+    const supabase = createClient();
+    const { error: updErr } = await supabase
+      .from("products")
+      .update({ [field]: nextVal })
+      .eq("id", p.id);
+    if (updErr) {
+      // Rollback on failure
+      setProducts((prev) =>
+        prev.map((item) =>
+          item.id === p.id ? { ...item, [field]: !nextVal } : item
+        )
+      );
+      notify(`Error: ${updErr.message}`);
+      return;
+    }
+    void fetch("/api/revalidate", { method: "POST" });
   }
 
   async function handleDelete(p: Product) {
     if (!window.confirm(`Delete "${p.name}" permanently? This cannot be undone.`)) {
       return;
     }
+    const previous = products;
+    setProducts((prev) => prev.filter((item) => item.id !== p.id));
+    notify(`Deleted ${p.name}`);
+
     const supabase = createClient();
     const { error: delErr } = await supabase
       .from("products")
       .delete()
       .eq("id", p.id);
     if (delErr) {
+      setProducts(previous);
       notify(`Error: ${delErr.message}`);
       return;
     }
-    setProducts((prev) => prev.filter((item) => item.id !== p.id));
-    notify(`Deleted ${p.name}`);
+    void fetch("/api/revalidate", { method: "POST" });
   }
 
   function updateVariant(idx: number, key: keyof VariantDraft, val: string) {
