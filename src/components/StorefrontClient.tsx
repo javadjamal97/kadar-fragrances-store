@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
   ChevronLeft,
@@ -99,6 +100,8 @@ export default function StorefrontClient({
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [activeVariantIdx, setActiveVariantIdx] = useState(0);
   const [activeQty, setActiveQty] = useState(1);
+  const [filmPlaying, setFilmPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // Story hero carousel state
   const heroSlides = useMemo<HeroSlide[]>(() => {
@@ -663,11 +666,108 @@ export default function StorefrontClient({
         </div>
       </section>
 
+      {/* Luxury Scrolling Marquee Strip */}
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 pb-6 sm:pb-8">
+        <div className="rounded-full bg-[#F2EFE9]/85 border border-[#141414]/6 py-3 overflow-hidden">
+          <div className="animate-marquee text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#5C5852] whitespace-nowrap">
+            {[0, 1].map((loop) => (
+              <div key={loop} className="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8">
+                <span className="inline-flex items-center gap-6 sm:gap-8">
+                  <span>8+ Hour Longevity</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
+                </span>
+                <span className="inline-flex items-center gap-6 sm:gap-8">
+                  <span>Saffron &amp; Magnolia</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
+                </span>
+                <span className="inline-flex items-center gap-6 sm:gap-8">
+                  <span>Skin-Friendly Fine Oils</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
+                </span>
+                <span className="inline-flex items-center gap-6 sm:gap-8">
+                  <span>Direct WhatsApp Ordering</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
+                </span>
+                <span className="inline-flex items-center gap-6 sm:gap-8">
+                  <span>{settings.brand_tagline}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Official Campaign Film Card (ABOVE Product List — matches photo-1.png) */}
+      {settings.campaign_video_url && (
+        <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 pb-10 sm:pb-14">
+          <div className="bg-[#141414] rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(20,20,20,0.45)] space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-3">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-[10px] uppercase tracking-[0.18em] text-[#E6D7C1] font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
+                  Official Campaign Film
+                </span>
+                <h2 className="font-serif-luxury text-3xl sm:text-4xl lg:text-5xl text-[#FAF9F6] leading-tight">
+                  Introducing Kadar Fragrances
+                </h2>
+              </div>
+
+              <a
+                href="#collection"
+                className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/12 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#FAF9F6] hover:bg-[#B89B72] hover:text-[#141414] transition-colors whitespace-nowrap"
+              >
+                <span>Shop the Film</span>
+                <ArrowDownRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="relative rounded-[1.5rem] sm:rounded-[1.75rem] overflow-hidden bg-black aspect-video max-h-[520px] w-full">
+              <video
+                ref={videoRef}
+                controls={filmPlaying}
+                playsInline
+                preload="metadata"
+                poster={settings.campaign_poster_url || undefined}
+                onPlay={() => setFilmPlaying(true)}
+                onPause={() => setFilmPlaying(false)}
+                onEnded={() => setFilmPlaying(false)}
+                className="w-full h-full object-cover"
+              >
+                <source src={settings.campaign_video_url} type="video/mp4" />
+              </video>
+
+              {!filmPlaying && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilmPlaying(true);
+                    void videoRef.current?.play();
+                  }}
+                  aria-label="Play campaign film"
+                  className="absolute inset-0 bg-black/20 flex flex-col items-center justify-center gap-4 group cursor-pointer"
+                >
+                  <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FAF9F6] text-[#141414] flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform">
+                    <Play className="w-6 h-6 sm:w-7 sm:h-7 ml-1 fill-[#141414]" />
+                  </span>
+                  <span className="px-5 py-2 rounded-full bg-[#141414]/80 backdrop-blur-md border border-white/15 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#FAF9F6] font-medium">
+                    Watch Campaign Film
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Collection Section — 2-Column Frameless Editorial Grid on Mobile */}
       <section
         id="collection"
-        className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-6 sm:py-12 scroll-mt-24"
+        className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-4 sm:py-10 scroll-mt-24"
       >
+        <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#9A7F58] mb-4">
+          The Collection
+        </p>
         {/* Clean Search + Filter Row (Matches Reference Screenshot) */}
         <div className="flex items-center gap-2.5 mb-4">
           <div className="relative flex-1">
@@ -873,29 +973,6 @@ export default function StorefrontClient({
         )}
       </section>
 
-      {/* Campaign Video Showcase */}
-      {settings.campaign_video_url && (
-        <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 py-10 sm:py-16">
-          <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden bg-[#141414] shadow-[0_24px_60px_-24px_rgba(20,20,20,0.3)] aspect-video max-h-[540px] w-full">
-            <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 z-10 pointer-events-none">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141414]/65 backdrop-blur-md border border-white/15 text-[#FAF9F6] text-[9px] sm:text-[10px] uppercase tracking-[0.18em]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#B89B72]" />
-                Campaign Film
-              </span>
-            </div>
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster={settings.campaign_poster_url || undefined}
-              className="w-full h-full object-cover"
-            >
-              <source src={settings.campaign_video_url} type="video/mp4" />
-            </video>
-          </div>
-        </section>
-      )}
-
       {/* Our Promise / Craft Section */}
       <section
         id="craft"
@@ -946,76 +1023,124 @@ export default function StorefrontClient({
         </div>
       </section>
 
-      {/* Footer / Concierge */}
+      {/* Footer / Concierge — Soft Sand Rounded Card (matches photo-2.png) */}
       <footer
         id="concierge"
-        className="border-t border-[#141414]/8 bg-white/75 mt-12"
+        className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 pt-6 pb-10 sm:pb-14 scroll-mt-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/assets/images/kadar-logo.png"
-                alt="Kadar Logo"
-                className="w-8 h-8 rounded-full"
-              />
-              <span className="font-serif-luxury text-xl tracking-[0.18em]">
-                {settings.brand_name}
-              </span>
+        <div className="bg-[#F2EFE9]/85 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-[#141414]/5 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
+            {/* Brand column */}
+            <div className="md:col-span-5 space-y-4">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src="/assets/images/kadar-logo.png"
+                  alt="Kadar Fragrances Crest"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shadow-sm shrink-0"
+                />
+                <div className="min-w-0">
+                  <p className="font-serif-luxury text-2xl sm:text-[26px] tracking-[0.14em] text-[#141414] leading-tight">
+                    {settings.brand_name}
+                  </p>
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#9A7F58] mt-1">
+                    {settings.brand_tagline}
+                  </p>
+                </div>
+              </div>
+              <p className="text-sm text-[#5C5852] leading-relaxed max-w-sm">
+                Feel the Essence of Elegance. Premium long-lasting 8+ hour
+                fragrances crafted with fine oils — order directly via WhatsApp.
+              </p>
             </div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A7F58]">
-              {settings.brand_tagline}
+
+            {/* Contact & Location column */}
+            <div className="md:col-span-4 space-y-3">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">
+                Contact &amp; Location
+              </p>
+              <div className="space-y-1 text-sm text-[#5C5852]">
+                <p>{settings.contact_address}</p>
+                <p>{settings.contact_hours}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                <a
+                  href={defaultWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("whatsapp_enquiry")}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#141414]/8 text-xs font-medium text-[#141414] shadow-sm hover:border-[#B89B72] transition-colors"
+                >
+                  {settings.contact_phone_display}
+                </a>
+                <a
+                  href={
+                    settings.social_links.find((s) =>
+                      s.url.toLowerCase().includes("instagram")
+                    )?.url || "https://www.instagram.com/kadar.fragrance/"
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#141414]/8 text-xs font-medium text-[#141414] shadow-sm hover:border-[#B89B72] transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-[#9A7F58]" />
+                  <span>@kadar.fragrance</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Follow & Explore column */}
+            <div className="md:col-span-3 space-y-3">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">
+                Follow &amp; Explore
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-2.5">
+                {settings.social_links.map((s, idx) => (
+                  <a
+                    key={idx}
+                    href={s.url}
+                    target={s.url.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      s.url.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="text-[11px] uppercase tracking-[0.16em] text-[#5C5852] hover:text-[#141414] transition-colors"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-[#141414]/10 pt-7 text-center space-y-2.5">
+            <p className="text-xs text-[#5C5852]">
+              © {new Date().getFullYear()} {settings.brand_name}. All rights
+              reserved.
             </p>
-            <p className="text-xs text-[#5C5852] leading-relaxed">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#8B857C]">
               {settings.contact_address}
             </p>
-          </div>
-
-          <div className="space-y-2.5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A7F58]">
-              WhatsApp Concierge
+            <p className="text-xs text-[#5C5852] pt-0.5">
+              Made by{" "}
+              <a
+                href="https://optistackai.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#141414] underline underline-offset-4 hover:text-[#9A7F58] transition-colors"
+              >
+                OptiStack AI
+              </a>
             </p>
-            <a
-              href={defaultWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_enquiry")}
-              className="block font-serif-luxury text-2xl text-[#141414] hover:text-[#B89B72] transition-colors"
-            >
-              {settings.contact_phone_display}
-            </a>
-            <p className="text-xs text-[#5C5852]">{settings.contact_hours}</p>
-          </div>
-
-          <div className="space-y-2.5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A7F58]">
-              Links
-            </p>
-            <div className="flex flex-col gap-2">
-              {settings.social_links.map((s, idx) => (
-                <a
-                  key={idx}
-                  href={s.url}
-                  target={s.url.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    s.url.startsWith("http") ? "noopener noreferrer" : undefined
-                  }
-                  className="text-xs uppercase tracking-[0.14em] text-[#5C5852] hover:text-[#141414] transition-colors"
-                >
-                  {s.label}
-                </a>
-              ))}
+            <div className="pt-3">
               <Link
                 href="/admin"
-                className="text-xs uppercase tracking-[0.14em] text-[#9A7F58] hover:text-[#141414] transition-colors pt-1"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 border border-[#141414]/10 text-[10px] uppercase tracking-[0.16em] text-[#5C5852] hover:text-[#141414] hover:border-[#141414]/30 transition-colors"
               >
-                Admin Panel →
+                Admin Panel
               </Link>
             </div>
           </div>
-        </div>
-        <div className="border-t border-[#141414]/6 py-5 px-4 text-center text-[11px] text-[#5C5852] tracking-[0.1em]">
-          © {new Date().getFullYear()} {settings.brand_name}. All rights reserved.
         </div>
       </footer>
 
@@ -1123,56 +1248,83 @@ export default function StorefrontClient({
         </div>
       )}
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer (matches photo-3.png — NO Admin Panel button) */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex">
           <div
             className="fixed inset-0 bg-[#141414]/45 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative bg-[#FAF9F6] w-72 max-w-[85vw] h-full p-6 flex flex-col gap-6 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <span className="font-serif-luxury text-xl tracking-[0.16em]">
-                {settings.brand_name}
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#F2EFE9] flex items-center justify-center"
-              >
-                <X className="w-4 h-4" />
-              </button>
+          <div className="relative bg-[#FAF9F6] w-[82vw] max-w-xs h-full rounded-r-[2rem] p-6 flex flex-col justify-between shadow-2xl">
+            <div className="space-y-8">
+              <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#141414]/8">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <img
+                    src="/assets/images/kadar-logo.png"
+                    alt="Kadar Crest"
+                    className="w-8 h-8 rounded-full object-cover shrink-0"
+                  />
+                  <span className="font-serif-luxury text-[15px] tracking-[0.12em] text-[#141414] truncate">
+                    {settings.brand_name}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close menu"
+                  className="w-9 h-9 rounded-full bg-[#F2EFE9] text-[#141414] flex items-center justify-center shrink-0 hover:bg-[#E8E2D8] transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <nav className="flex flex-col gap-6 px-1">
+                <a
+                  href="#collection"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-serif-luxury text-3xl text-[#141414] hover:text-[#9A7F58] transition-colors"
+                >
+                  The Collection
+                </a>
+                <a
+                  href="#craft"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-serif-luxury text-3xl text-[#141414] hover:text-[#9A7F58] transition-colors"
+                >
+                  Our Promise
+                </a>
+                <a
+                  href="#concierge"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-serif-luxury text-3xl text-[#141414] hover:text-[#9A7F58] transition-colors"
+                >
+                  Contact &amp; Location
+                </a>
+              </nav>
             </div>
-            <nav className="flex flex-col gap-3 text-sm uppercase tracking-[0.16em]">
+
+            <div className="bg-[#F2EFE9] rounded-[1.5rem] p-5 space-y-3">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#9A7F58] font-medium">
+                Direct Ordering
+              </p>
+              <p className="text-xs text-[#5C5852] leading-relaxed">
+                Select your fragrances and complete your order directly with our
+                concierge on WhatsApp.
+              </p>
               <a
-                href="#collection"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 border-b border-[#141414]/8"
+                href={
+                  settings.social_links.find((s) =>
+                    s.url.toLowerCase().includes("instagram")
+                  )?.url || "https://www.instagram.com/kadar.fragrance/"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#141414]/8 text-xs font-medium text-[#141414] shadow-sm hover:border-[#B89B72] transition-colors"
               >
-                Collection
+                <Instagram className="w-3.5 h-3.5 text-[#9A7F58]" />
+                <span>@kadar.fragrance</span>
               </a>
-              <a
-                href="#craft"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 border-b border-[#141414]/8"
-              >
-                Our Promise
-              </a>
-              <a
-                href="#concierge"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 border-b border-[#141414]/8"
-              >
-                Concierge
-              </a>
-              <Link
-                href="/admin"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 text-[#9A7F58]"
-              >
-                Admin Panel
-              </Link>
-            </nav>
+            </div>
           </div>
         </div>
       )}
