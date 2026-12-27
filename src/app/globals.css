@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-alabaster: #FAF9F6;
+  --text-obsidian: #141414;
+  --surface-sand: #F2EFE9;
+  --accent-gold: #B89B72;
+  --accent-gold-dark: #9A7F58;
+  --border-hairline: rgba(20, 20, 20, 0.08);
+  --text-muted: #5C5852;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 12px 40px -12px rgba(20, 20, 20, 0.08);
+  --shadow-float: 0 20px 50px -15px rgba(20, 20, 20, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-alabaster);
+  color: var(--text-obsidian);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--text-obsidian);
+  overflow-x: hidden;
+}
+
+.font-serif-luxury {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, sans-serif;
+}
+
+.header-pill {
+  background-color: rgba(250, 249, 246, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(20, 20, 20, 0.07);
+  box-shadow: 0 8px 30px -10px rgba(20, 20, 20, 0.06);
+  transition: background-color 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+}
+
+.header-pill.scrolled {
+  background-color: rgba(250, 249, 246, 0.96);
+  box-shadow: 0 14px 36px -12px rgba(20, 20, 20, 0.12);
+}
+
+.glass-surface {
+  background-color: rgba(250, 249, 246, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.product-card {
+  border-radius: 2rem;
+  transition: transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card .product-img {
+  transition: transform 0.85s var(--ease-luxury);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+
+.pill-btn {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-alabaster);
+  color: var(--text-muted);
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.pill-btn:hover {
+  border-color: var(--text-obsidian);
+  color: var(--text-obsidian);
+  transform: translateY(-1px);
+}
+
+.pill-btn.active {
+  background-color: var(--text-obsidian);
+  border-color: var(--text-obsidian);
+  color: var(--bg-alabaster);
+  box-shadow: 0 8px 20px -6px rgba(20, 20, 20, 0.32);
+}
+
+.family-pill {
+  border: 1px solid transparent;
+  background-color: rgba(250, 249, 246, 0.85);
+  color: var(--text-muted);
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.family-pill:hover {
+  color: var(--text-obsidian);
+  background-color: #ffffff;
+}
+
+.family-pill.active {
+  background-color: var(--accent-gold);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(184, 155, 114, 0.55);
+}
+
+.pillar-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  box-shadow: 0 8px 24px -14px rgba(20, 20, 20, 0.1);
+}
+
+.wa-btn {
+  background-color: #141414;
+  color: #FAF9F6;
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.wa-btn:hover {
+  background-color: #25D366;
+  color: #ffffff;
+  box-shadow: 0 12px 28px -8px rgba(37, 211, 102, 0.45);
+}
+
+.floating-wa {
+  box-shadow: 0 14px 34px -8px rgba(20, 20, 20, 0.32);
+  transition: transform 0.35s var(--ease-luxury), background-color 0.35s var(--ease-luxury);
+}
+
+.floating-wa:hover {
+  transform: translateY(-3px) scale(1.03);
+  background-color: #25D366;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.35s var(--ease-luxury) forwards;
+}
+
+@keyframes drawerInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-right {
+  animation: drawerInRight 0.38s var(--ease-luxury) forwards;
+}
