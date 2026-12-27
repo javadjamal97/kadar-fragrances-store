@@ -3,54 +3,30 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Lock, Mail, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    setInfo(null);
     setBusy(true);
 
     try {
       const supabase = createClient();
-
-      if (mode === "signup") {
-        const { data, error: signUpErr } = await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-        });
-        if (signUpErr) {
-          setError(signUpErr.message);
-          return;
-        }
-        if (data.session) {
-          router.push("/admin");
-          router.refresh();
-          return;
-        }
-        setInfo(
-          "Account created! Check your email to confirm (or sign in once confirmed), then grant admin access."
-        );
-        return;
-      }
-
       const { error: signInErr } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
 
       if (signInErr) {
-        setError(signInErr.message);
+        setError("Invalid email or password.");
         return;
       }
 
@@ -76,44 +52,11 @@ export default function AdminLoginPage() {
             KADAR ADMIN
           </h1>
           <p className="text-xs uppercase tracking-[0.18em] text-[#9A7F58]">
-            Store Management & Dashboard
+            Store Owner Sign In
           </p>
         </div>
 
         <div className="bg-white rounded-[2rem] p-6 sm:p-8 border border-[#141414]/8 shadow-[0_20px_50px_-20px_rgba(20,20,20,0.12)] space-y-5">
-          <div className="grid grid-cols-2 p-1 rounded-full bg-[#F2EFE9]">
-            <button
-              type="button"
-              onClick={() => {
-                setMode("signin");
-                setError(null);
-                setInfo(null);
-              }}
-              className={`py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-all ${
-                mode === "signin"
-                  ? "bg-[#141414] text-[#FAF9F6]"
-                  : "text-[#5C5852]"
-              }`}
-            >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMode("signup");
-                setError(null);
-                setInfo(null);
-              }}
-              className={`py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-all ${
-                mode === "signup"
-                  ? "bg-[#141414] text-[#FAF9F6]"
-                  : "text-[#5C5852]"
-              }`}
-            >
-              Create Account
-            </button>
-          </div>
-
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-[10px] uppercase tracking-[0.16em] text-[#5C5852] block">
@@ -126,7 +69,7 @@ export default function AdminLoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder="Enter admin email"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                 />
               </div>
@@ -141,10 +84,9 @@ export default function AdminLoginPage() {
                 <input
                   type="password"
                   required
-                  minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 6 characters"
+                  placeholder="Enter password"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FAF9F6] border border-[#141414]/12 text-sm focus:outline-none focus:border-[#B89B72]"
                 />
               </div>
@@ -155,22 +97,13 @@ export default function AdminLoginPage() {
                 {error}
               </p>
             )}
-            {info && (
-              <p className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
-                {info}
-              </p>
-            )}
 
             <button
               type="submit"
               disabled={busy}
               className="w-full py-3.5 rounded-full bg-[#141414] text-[#FAF9F6] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#B89B72] transition-colors disabled:opacity-50"
             >
-              {busy
-                ? "Please wait…"
-                : mode === "signin"
-                ? "Sign In to Admin"
-                : "Create Account"}
+              {busy ? "Signing In…" : "Sign In"}
             </button>
           </form>
         </div>
