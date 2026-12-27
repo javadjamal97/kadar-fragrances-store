@@ -138,6 +138,14 @@ export default function ProductsManager({
 }: Props) {
   const searchParams = useSearchParams();
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [categoryList, setCategoryList] = useState<string[]>(categories);
+  const [familyList, setFamilyList] = useState<string[]>(families);
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [addingFamily, setAddingFamily] = useState(false);
+  const [newFamilyName, setNewFamilyName] = useState("");
+  const [taxSaving, setTaxSaving] = useState<"category" | "family" | null>(null);
+
   const [search, setSearch] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<ProductFormState>(() =>
@@ -152,7 +160,7 @@ export default function ProductsManager({
     const isNew = searchParams.get("new");
     const editId = searchParams.get("edit");
     if (isNew === "1") {
-      setForm(makeEmptyForm(categories, families));
+      setForm(makeEmptyForm(categoryList, familyList));
       setError(null);
       setModalOpen(true);
     } else if (editId) {
@@ -163,12 +171,72 @@ export default function ProductsManager({
         setModalOpen(true);
       }
     }
-  }, [searchParams, initialProducts, categories, families]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, initialProducts]);
 
   const notify = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast((t) => (t === msg ? null : t)), 2600);
   };
+
+  async function handleAddTaxonomy(type: "category" | "family") {
+    const raw = type === "category" ? newCategoryName : newFamilyName;
+    const clean = raw.trim();
+    if (!clean) return;
+
+    const currentList = type === "category" ? categoryList : familyList;
+    const existing = currentList.find(
+      (item) => item.toLowerCase() === clean.toLowerCase()
+    );
+    if (existing) {
+      setForm((prev) => ({
+        ...prev,
+        [type === "category" ? "category" : "family"]: existing,
+      }));
+      if (type === "category") {
+        setNewCategoryName("");
+        setAddingCategory(false);
+      } else {
+        setNewFamilyName("");
+        setAddingFamily(false);
+      }
+      notify(`Selected ${existing}`);
+      return;
+    }
+
+    setTaxSaving(type);
+    setError(null);
+    try {
+      const supabase = createClient();
+      const { error: insErr } = await supabase.from("taxonomies").insert({
+        type,
+        name: clean,
+        sort_order: currentList.length + 1,
+        is_active: true,
+      });
+
+      if (insErr) {
+        setError(`Could not add ${type}: ${insErr.message}`);
+        return;
+      }
+
+      if (type === "category") {
+        setCategoryList((prev) => [...prev, clean]);
+        setForm((prev) => ({ ...prev, category: clean }));
+        setNewCategoryName("");
+        setAddingCategory(false);
+      } else {
+        setFamilyList((prev) => [...prev, clean]);
+        setForm((prev) => ({ ...prev, family: clean }));
+        setNewFamilyName("");
+        setAddingFamily(false);
+      }
+      void fetch("/api/revalidate", { method: "POST" });
+      notify(`Added "${clean}"!`);
+    } finally {
+      setTaxSaving(null);
+    }
+  }
 
   const filtered = products.filter((p) => {
     const q = search.trim().toLowerCase();
@@ -620,10 +688,20 @@ export default function ProductsManager({
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
                   />
                 </div>
-                <div>
-                  <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block mb-1">
-                    Category
-                  </label>
+                {/* Category with inline + Add New */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852]">
+                      Category
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setAddingCategory((v) => !v)}
+                      className="text-[10px] uppercase tracking-[0.12em] font-semibold text-[#9A7F58] hover:text-[#141414]"
+                    >
+                      {addingCategory ? "Cancel" : "+ Add New"}
+                    </button>
+                  </div>
                   <select
                     value={form.category}
                     onChange={(e) =>
@@ -631,41 +709,140 @@ export default function ProductsManager({
                     }
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
                   >
-                    {categories.map((c) => (
+                    {!categoryList.includes(form.category) && form.category && (
+                      <option value={form.category}>{form.category}</option>
+                    )}
+                    {categoryList.map((c) => (
                       <option key={c} value={c}>
                         {c}
                       </option>
                     ))}
                   </select>
+                  {addingCategory && (
+                    <div className="flex gap-1.5 pt-1">
+                      <input
+                        type="text"
+                        value={newCategoryName}
+                        onChange={(e) => setNewCategoryName(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void handleAddTaxonomy("category");
+                          }
+                        }}
+                        placeholder="e.g. Gift Sets, Attar"
+                        autoFocus
+                        className="flex-1 px-3 py-2 rounded-xl bg-white border border-[#B89B72] text-xs focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        disabled={taxSaving === "category"}
+                        onClick={() => void handleAddTaxonomy("category")}
+                        className="px-3.5 py-2 rounded-xl bg-[#141414] text-[#FAF9F6] text-xs font-medium disabled:opacity-50"
+                      >
+                        {taxSaving === "category" ? "…" : "Add"}
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block mb-1">
-                    Fragrance Family
-                  </label>
+
+                {/* Fragrance Family with inline + Add New */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852]">
+                      Fragrance Family
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setAddingFamily((v) => !v)}
+                      className="text-[10px] uppercase tracking-[0.12em] font-semibold text-[#9A7F58] hover:text-[#141414]"
+                    >
+                      {addingFamily ? "Cancel" : "+ Add New"}
+                    </button>
+                  </div>
                   <select
                     value={form.family}
                     onChange={(e) => setForm({ ...form, family: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
                   >
-                    {families.map((f) => (
+                    {!familyList.includes(form.family) && form.family && (
+                      <option value={form.family}>{form.family}</option>
+                    )}
+                    {familyList.map((f) => (
                       <option key={f} value={f}>
                         {f}
                       </option>
                     ))}
                   </select>
+                  {addingFamily && (
+                    <div className="flex gap-1.5 pt-1">
+                      <input
+                        type="text"
+                        value={newFamilyName}
+                        onChange={(e) => setNewFamilyName(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void handleAddTaxonomy("family");
+                          }
+                        }}
+                        placeholder="e.g. Oud, Citrus, Sweet"
+                        autoFocus
+                        className="flex-1 px-3 py-2 rounded-xl bg-white border border-[#B89B72] text-xs focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        disabled={taxSaving === "family"}
+                        onClick={() => void handleAddTaxonomy("family")}
+                        className="px-3.5 py-2 rounded-xl bg-[#141414] text-[#FAF9F6] text-xs font-medium disabled:opacity-50"
+                      >
+                        {taxSaving === "family" ? "…" : "Add"}
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block mb-1">
+
+                {/* Flexible Badge with quick chips */}
+                <div className="space-y-1.5">
+                  <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block">
                     Badge (optional)
                   </label>
                   <input
                     type="text"
                     value={form.badge}
                     onChange={(e) => setForm({ ...form, badge: e.target.value })}
-                    placeholder="Bestseller / New / Signature"
+                    placeholder="Type anything or tap below"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
                   />
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {["Signature", "Bestseller", "Classic", "Gourmand", "New", "Limited"].map(
+                      (b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setForm({ ...form, badge: b })}
+                          className={`px-2 py-0.5 rounded-full text-[10px] border transition-colors ${
+                            form.badge === b
+                              ? "bg-[#141414] text-white border-[#141414]"
+                              : "bg-white text-[#5C5852] border-[#141414]/12"
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      )
+                    )}
+                    {form.badge && (
+                      <button
+                        type="button"
+                        onClick={() => setForm({ ...form, badge: "" })}
+                        className="px-2 py-0.5 rounded-full text-[10px] text-rose-600 border border-rose-200 bg-rose-50"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
                 </div>
+
                 <div>
                   <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block mb-1">
                     Display Order
@@ -678,6 +855,73 @@ export default function ProductsManager({
                     }
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
                   />
+                  <p className="text-[10px] text-[#8B857C] mt-1">
+                    Lower number shows first (1, 2, 3…)
+                  </p>
+                </div>
+
+                {/* Longevity & Sillage */}
+                <div>
+                  <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block mb-1">
+                    Longevity
+                  </label>
+                  <input
+                    type="text"
+                    value={form.longevity}
+                    onChange={(e) =>
+                      setForm({ ...form, longevity: e.target.value })
+                    }
+                    placeholder="8+ Hours"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block mb-1">
+                    Sillage / Projection
+                  </label>
+                  <input
+                    type="text"
+                    value={form.sillage}
+                    onChange={(e) =>
+                      setForm({ ...form, sillage: e.target.value })
+                    }
+                    placeholder="Moderate to Strong"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#141414]/12 text-sm"
+                  />
+                </div>
+              </div>
+
+              {/* Card Glow Color Picker */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] uppercase tracking-[0.14em] text-[#5C5852] block">
+                  Card Glow Color
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { label: "Amber", rgb: "194, 142, 78" },
+                    { label: "Champagne", rgb: "184, 165, 118" },
+                    { label: "Ocean", rgb: "120, 168, 198" },
+                    { label: "Choco", rgb: "196, 134, 72" },
+                    { label: "Rose", rgb: "204, 148, 136" },
+                    { label: "Emerald", rgb: "98, 152, 128" },
+                  ].map((c) => (
+                    <button
+                      key={c.rgb}
+                      type="button"
+                      onClick={() => setForm({ ...form, aura_rgb: c.rgb })}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] border transition-colors ${
+                        form.aura_rgb === c.rgb
+                          ? "bg-[#141414] text-white border-[#141414]"
+                          : "bg-white text-[#5C5852] border-[#141414]/12"
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full border border-white/40"
+                        style={{ backgroundColor: `rgb(${c.rgb})` }}
+                      />
+                      {c.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
